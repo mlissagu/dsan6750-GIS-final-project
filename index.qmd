@@ -1,9 +1,9 @@
 ---
-title: "Coup-Proofing via Capital Relocation"
+title: "Desapariciones en Mexico"
 subtitle: "PPOL 6805 / DSAN 6750: GIS for Spatial Data Science"
 authors:
-  - name: Jeff Jacobs
-    email: jj1088@georgetown.edu
+  - name: Melissa Lima
+    email: ml2275@georgetown.edu
     affiliation: Georgetown University
     corresponding: true
 df-print: kable
