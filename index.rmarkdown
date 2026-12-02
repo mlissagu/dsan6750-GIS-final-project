@@ -53,70 +53,306 @@ While @cadena2019geografia establishes the macro-level spatial clustering of hom
 ::::
 
 ## Methodology
-
+Building on earlier studies that look at big-picture municipal hotspots (Cadena & Garrocho) and local factors (Silván-Cárdenas et al.), our municipal grouping and regression will observe how reported counts line up with local traits while keeping in mind that registry numbers don't capture every case.
 
 
 ## Exploratory Data Analysis (EDA)
+### Data Sources
 
+* **Disappearances Registry:** [RNPDNO dataset on data.mx](https://datamx.io/dataset/personas-desaparecidas-y-no-localizadas-en-mexico/resource/e2e8fd8b-dc10-440a-a015-473f3616c83a) (`desaparecidos.csv`).
+* **Municipal Boundaries:** [PhantomInsights/mexico-geojson on GitHub](https://github.com/PhantomInsights/mexico-geojson) ( `mexico.json`, joined via `CVEGEO`).
 
 ```{r}
-#| label: imports
+#| label: confidential-eda
 library(tidyverse) |> suppressPackageStartupMessages()
 library(sf) |> suppressPackageStartupMessages()
 library(mapview) |> suppressPackageStartupMessages()
 # Fixes "API Key Required" message
-mapviewOptions(basemaps = c("Esri.WorldGrayCanvas","Stadia.AlidadeSmoothDark","OpenStreetMap", "Esri.WorldImagery", "OpenTopoMap"))
-library(units) |> suppressPackageStartupMessages()
-cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
+
+df <- read.csv("data/desaparecidos.csv", stringsAsFactors = FALSE)
+
+# Dimensions and unique ID check
+cat("Rows:", nrow(df), "| Columns:", ncol(df), "| Unique ID_VICTIMA:", n_distinct(df$ID_VICTIMA), "\n")
+
+# Count true NAs/blanks and literal "CONFIDENCIAL" strings per column
+audit_tbl <- tibble(column = names(df)) |>
+  rowwise() |>
+  mutate(
+    n_na_blank = sum(is.na(df[[column]]) | trimws(as.character(df[[column]])) == ""),
+    n_confidencial = sum(toupper(trimws(as.character(df[[column]]))) == "CONFIDENCIAL"),
+    pct_confidencial = round(100 * n_confidencial / nrow(df), 2)
+  ) |>
+  ungroup()
+
+print(audit_tbl)
 ```
+Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887
 
 ```{r}
-# #| label: load-eda
-# merged_long_sf <- readRDS("data/merged_long_sf.rds")
-# mapview(merged_long_sf, zcol="name", cex=4, label="geounit")
+#| label: eda-institutions-status
+# Top reporting institutions
+top_origen <- df |>
+  count(ORIGEN_REPORTE, sort = TRUE, name = "n_records") |>
+  mutate(pct = round(100 * n_records / sum(n_records), 2))
+
+print(head(top_origen, 10))
+
+# Victim status breakdown
+status_tbl <- df |>
+  count(ESTATUS_VICTIMA, sort = TRUE, name = "n_records") |>
+  mutate(pct = round(100 * n_records / sum(n_records), 2))
+
+print(status_tbl)
 ```
 
-We then construct an **area-normalized** measure of capital-centroid distance $\text{dist}^{\textsf{AN}}$, using the formula
+The 49,149 records marked as **CONFIDENCIAL** and the 4,857 records marked **NO LOCALIZADA** will not be included in the regression model.
+```{r}
+#| label: eda-dates
+clean_date_vec <- function(x) {
+  out <- trimws(as.character(x))
+  out[is.na(out) | out == "" | toupper(out) == "CONFIDENCIAL"] <- NA_character_
+  out
+}
 
-$$
-\text{dist}^{\textsf{AN}}_i = \text{dist}_i / \sqrt{\text{area}_i}.
-$$
+df_dates <- df |>
+  mutate(
+    f_des = suppressWarnings(as_date(ymd_hms(clean_date_vec(FECHA_DESAPARICION), quiet = TRUE))),
+    f_reg = suppressWarnings(as_date(ymd_hms(clean_date_vec(FECHA_REGISTRO), quiet = TRUE))),
+    fecha_efectiva = coalesce(f_des, f_reg),
+    anio = year(fecha_efectiva),
+    lag_dias = as.numeric(f_reg - f_des)
+  )
 
-A plot of this measure by country looks as follows:
+cat(
+  "Effective date range:",
+  as.character(min(df_dates$fecha_efectiva, na.rm = TRUE)),
+  "to",
+  as.character(max(df_dates$fecha_efectiva, na.rm = TRUE)),
+  "| Non-NA fecha_efectiva:", sum(!is.na(df_dates$fecha_efectiva)), "\n"
+)
+
+print(summary(df_dates$lag_dias))
+```
+```{r}
+#| label: eda-demographics
+# Sex breakdown
+sexo_tbl <- df_dates |>
+  count(SEXO, sort = TRUE, name = "n_records") |>
+  mutate(pct = round(100 * n_records / sum(n_records), 2))
+
+print(sexo_tbl)
+
+# Approximate age where birth date and effective date are valid
+df_age <- df_dates |>
+  mutate(
+    f_nac = suppressWarnings(as_date(ymd(clean_date_vec(FECHA_NACIMIENTO), quiet = TRUE))),
+    edad_aprox = as.numeric(fecha_efectiva - f_nac) / 365.25
+  )
+
+cat(
+  "Non-NA f_nac:", sum(!is.na(df_age$f_nac)),
+  "| Non-NA edad_aprox:", sum(!is.na(df_age$edad_aprox)), "\n"
+)
+
+cat(
+  "Invalid ages (< 0 or > 110):",
+  sum(!is.na(df_age$edad_aprox) & (df_age$edad_aprox < 0 | df_age$edad_aprox > 110)),
+  "\n"
+)
+
+print(summary(df_age$edad_aprox))
+```
+```{r}
+df_age <- df_age |>
+  mutate(
+    edad_clean = ifelse(!is.na(edad_aprox) & (edad_aprox < 0 | edad_aprox > 110), NA_real_, edad_aprox)
+  )
+
+cat("Clean non-NA ages:", sum(!is.na(df_age$edad_clean)),
+    "| Excluded invalid ages:", sum(!is.na(df_age$edad_aprox) & is.na(df_age$edad_clean)), "\n")
+print(summary(df_age$edad_clean))
+```
+
 
 ```{r}
-# #| label: plot-area
-# merged_area_sf <- readRDS("data/merged_area_sf.rds")
-# # Uncomment to export to geojson
-# # merged_area_sf |> st_write("data/merged_area_sf.geojson")
-# mapview(merged_area_sf, zcol="scaled_dist")
+#| label: map-2d-municipal
+# Build 5-digit municipal code (CVEGEO) and flag unmappable or excluded records
+df_mun_prep <- df_age |>
+  mutate(
+    cve_ent_2 = sprintf("%02d", suppressWarnings(as.integer(CVE_ENT))),
+    cve_mun_3 = sprintf("%03d", suppressWarnings(as.integer(CVE_MUN))),
+    CVEGEO = paste0(cve_ent_2, cve_mun_3),
+    es_confidencial = toupper(trimws(ESTATUS_VICTIMA)) == "CONFIDENCIAL",
+    es_no_localizada = toupper(trimws(ESTATUS_VICTIMA)) == "NO LOCALIZADA",
+    es_cve_999 = !is.na(suppressWarnings(as.integer(CVE_MUN))) & as.integer(CVE_MUN) == 999,
+    es_mappable = !is.na(CVE_ENT) & !is.na(CVE_MUN) & !es_confidencial & !es_cve_999
+  )
+
+cat(
+  "Total records:", nrow(df_mun_prep),
+  "| Mappable (non-CONFIDENCIAL, CVE_MUN != 999):", sum(df_mun_prep$es_mappable),
+  "| Excluded (CONFIDENCIAL / CVE_MUN == 999 / missing):", sum(!df_mun_prep$es_mappable), "\n"
+)
+
+# Aggregate municipal counts (filtering to DESAPARECIDA for primary analysis)
+mun_counts <- df_mun_prep |>
+  filter(es_mappable, toupper(trimws(ESTATUS_VICTIMA)) == "DESAPARECIDA") |>
+  group_by(CVEGEO) |>
+  summarise(
+    MUNICIPIO = dplyr::first(na.omit(MUNICIPIO)),
+    ENTIDAD = dplyr::first(na.omit(ENTIDAD)),
+    n_desaparecida = n(),
+    n_hombres = sum(toupper(trimws(SEXO)) == "HOMBRE", na.rm = TRUE),
+    n_mujeres = sum(toupper(trimws(SEXO)) == "MUJER", na.rm = TRUE),
+    edad_mediana = median(edad_clean, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Load municipal boundaries (adjust path if stored in data/mexico.json)
+mex_mun <- st_read("data/mexico.json", quiet = TRUE)
+
+# Ensure join key matches character format (adjust column name if GeoJSON uses another ID field)
+mun_sf <- mex_mun |>
+  mutate(CVEGEO = sprintf("%05d", as.integer(CVEGEO))) |>
+  left_join(mun_counts, by = "CVEGEO") |>
+  mutate(
+    n_desaparecida = replace_na(n_desaparecida, 0L),
+    n_log1p = log1p(n_desaparecida)
+  )
+
+# Save intermediate spatial object for 3D / interactive / regression chunks
+saveRDS(mun_sf, "mun_rnpdno.rds")
+
+cat(
+  "Polygons matched with greater than 0 DESAPARECIDA records:",
+  sum(mun_sf$n_desaparecida > 0), "of", nrow(mun_sf), "\n"
+)
 ```
-
-If the data was too big for `mapview`, the following is the same map hosted on ArcGIS and embedded here:
-
-<!-- Add custom element to <body> of your page -->
-<arcgis-embedded-map style="height:600px;width:100%;" item-id="138b4cf3f5e54863bd76d97b515124b1" theme="light" heading-enabled legend-enabled share-enabled center="12.539048194882033,32.107397539485724"scale="147914381.8978885" portal-url="https://georgetownuniv.maps.arcgis.com"></arcgis-embedded-map>
+```{r}
+#| label: fig-map-2d
+#| fig-cap: "Municipal counts of DESAPARECIDA records in RNPDNO (log1p scale), joined via 5-digit CVEGEO to boundaries from PhantomInsights/mexico-geojson. Excludes 49,149 CONFIDENCIAL records, 4,857 NO LOCALIZADA records, and unallocated CVE_MUN == 999 entries."
+ggplot(mun_sf) +
+  geom_sf(aes(fill = n_log1p), color = NA) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    name = "log(1 + Count)",
+    breaks = log1p(c(0, 10, 100, 1000, 5000)),
+    labels = c("0", "10", "100", "1,000", "5,000")
+  ) +
+  coord_sf(expand = FALSE) +
+  labs(
+    title = "Municipal Distribution of DESAPARECIDA Records (RNPDNO)",
+    subtitle = "5-digit CVEGEO join; municipal totals omit CONFIDENCIAL and CVE_MUN = 999 records",
+    caption = "Sources: RNPDNO (desaparecidos.csv) & PhantomInsights/mexico-geojson"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    plot.subtitle = element_text(size = 10, color = "grey30"),
+    legend.position = "right"
+  )
+```
 
 ## Hypothesis Testing (Regression)
-
 ```{r}
-# #| label: load-regression-data
-# merged_sub_sf <- readRDS("data/merged_sub_sf.rds")
-# merged_sub_sf |> head()
+#| label: load-regression-data
+mun_reg_sf <- readRDS("mun_rnpdno.rds") |>
+  mutate(
+    pct_mujer = ifelse(n_desaparecida > 0, (n_mujeres / n_desaparecida) * 100, NA_real_),
+    scaled_x = as.numeric(scale(pct_mujer)),
+    y_val = n_log1p
+  ) |>
+  filter(!is.na(scaled_x), !is.na(y_val))
+
+fit_lm <- lm(y_val ~ scaled_x, data = mun_reg_sf)
+summary(fit_lm)
 ```
 
 ```{r}
-# #| label: plot-regression
-# merged_sub_sf |> ggplot(aes(x=scaled_dist, y=total_score, label=NAME_ENGLI)) +
-#   geom_point() +
-#   geom_smooth(method='lm', formula= y~x) +
-#   geom_text(size=4, nudge_y = 0.075) +
-#   theme_classic()
+#| label: plot-regression
+# Label top municipalities so text doesn't overlap
+top_labels <- mun_reg_sf |>
+  sf::st_drop_geometry() |>
+  slice_max(order_by = n_desaparecida, n = 12)
+
+mun_reg_sf |>
+  sf::st_drop_geometry() |>
+  ggplot(aes(x = scaled_x, y = y_val)) +
+  geom_point(alpha = 0.45, color = "#2c5e8a") +
+  geom_smooth(method = "lm", formula = y ~ x, color = "#b83a2d", se = TRUE) +
+  geom_text(
+    data = top_labels,
+    aes(label = MUNICIPIO),
+    size = 3.5,
+    nudge_y = 0.12,
+    check_overlap = TRUE
+  ) +
+  labs(
+    title = "Municipal OLS Check: log(1 + DESAPARECIDA) vs. Scaled Predictor",
+    x = "Scaled Predictor (z-score)",
+    y = "log(1 + DESAPARECIDA Count)"
+  ) +
+  theme_classic()
+```
+```{r}
+#| label: map-3d-municipal
+#| eval: false
+# install.packages("rayshader")
+options(rgl.useNULL = TRUE)
+library(rgl)
+library(rayshader)
+
+mun_3d_sf <- mun_sf |>
+  mutate(
+    elev_val = n_log1p,
+    label_tier = cut(
+      n_desaparecida,
+      breaks = c(-Inf, 0, 10, 50, 250, 1000, Inf),
+      labels = c("0", "1–10", "11–50", "51–250", "251–1,000", "1,000+")
+    )
+  )
+
+gg_3d <- ggplot(mun_3d_sf) +
+  geom_sf(aes(fill = elev_val), color = NA) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    name = "log(1 + Count)"
+  ) +
+  coord_sf(expand = FALSE) +
+  labs(
+    title = "3D Municipal Elevation of DESAPARECIDA Records",
+    subtitle = "Extruded by log(1 + Count); excludes CONFIDENCIAL & CVE_MUN = 999"
+  ) +
+  theme_void() +
+  theme(legend.position = "right")
+
+plot_gg(
+  gg_3d,
+  multicore = FALSE,
+  width = 7,
+  height = 5,
+  scale = 120,
+  windowsize = c(1200, 900),
+  zoom = 0.65,
+  phi = 35,
+  theta = 0
+)
+
+# Save a static snapshot for Quarto rendering
+render_snapshot("map_3d_rnpdno.png", clear = FALSE)
+```
+```{r}
+#| label: fig-map-3d
+#| fig-cap: "3D municipal elevation of DESAPARECIDA records in RNPDNO (log1p scale). Excludes CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN == 999 entries."
+#| out-width: "90%"
+knitr::include_graphics("map_3d_rnpdno.png")
 ```
 
 ## Discussion
+The regression tests whether a municipality with a higher share of female disappearance records (pct_mujer) also tends to have more total DESAPARECIDA cases (log1p(n_desaparecida)), and the answer is no ($\hat{\beta} = -0.028$, $p = 0.434$, $R^2 < 0.01$). On the scatter plot, the red trend line is nearly flat, showing no clear link between female share and overall case counts. Municipalities with only a few total cases line up in vertical columns and curved bands because a tiny number of cases can only make a few possible percentages (like 0%, 50%, or 100%), while the highest-count places sit well above the line.
 
 ## Conclusion
 
-Our evidence indicates that the spatial dynamics of **conflict** differ from the spatial dynamics of **misgovernance**.
-
+ Overall, female share alone does not explain why some municipalities record more disappearances than others, especially given missing/masked records (CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN = 999) and neighboring-area effects that a simple chart does not capture.
