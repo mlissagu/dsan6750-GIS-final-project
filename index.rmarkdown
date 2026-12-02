@@ -37,23 +37,27 @@ The  UN Committee on Enforced Disappearances (CED) reports that approximately 2%
 
 This first finding is illustrated in **Local Moran's I cluster map**
 
-![The "core" finding in @cadena2019geografia, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (*High-High* hotspots) concentrated along northern border and Pacific corridors, while *Low-Low* coldspots cluster in the southeast.](./images/Morans.jpg){#fig-morans}
+![](./images/Morans.jpg){#fig-morans}
+  The "core" finding in @cadena2019geografia, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (*High-High* hotspots) concentrated along northern border and Pacific corridors, while *Low-Low* coldspots cluster in the southeast.
+
+
+While @cadena2019geografia establishes the macro-level spatial clustering of homicides and enforced disappearances across all 2,458 Mexican municipalities between 2006 and 2017, subsequent geospatial research has scaled these spatial-clustering methods down to localized forensic search efforts. Building on earlier quantitative examinations of disappearance records [@merino_desaparecidos_2015], @silvancardenas2022geospatial applies point-pattern spatial clustering and "clandestine space" modeling to 52 known grave sites, already located by the local attorney general's office (*Fiscalía General del Estado*), in Baja California (a border state identified as a high-incidence zone in Cadena and Garrocho's national analysis). By combining these point-pattern techniques and integrating spatial autocorrelation with urban accessibility constraints (within 39 minutes of urban settlements), Silván-Cárdenas et al. narrow probable search areas for clandestine graves to less than 10 percent of the regional terrain, demonstrating how municipal-scale violence mapping can be operationalized into targeted forensic recovery models.
 
 
 
-:::: {layout="[1,1]" layout-align="center"}
-
+:::: {layout-align="center"}
+![](./images/ClandestineApp.png){#fig-csapp}
+  To make this model interactive, the authors built the Espacio Clandestino web application in Google Earth Engine (GEE) Apps, allowing users to calibrate model parameters such as: travel time, visibility, model curvature, and inter-grave distance.
 
 
 ::::
 
 ## Methodology
 
-The **population centroids** we use herein might require some explanation, since the term "centroid" can be ambiguous. Here, we draw on the population centroid definition (along with the data) used in @hall_population_2019.
+
 
 ## Exploratory Data Analysis (EDA)
 
-Here we plot the base GIS objects we're analyzing: the location of each **capital city** (in purple) and each **population centroid** (in yellow).
 
 ```{r}
 #| label: imports
@@ -115,3 +119,4 @@ If the data was too big for `mapview`, the following is the same map hosted on A
 ## Conclusion
 
 Our evidence indicates that the spatial dynamics of **conflict** differ from the spatial dynamics of **misgovernance**.
+
