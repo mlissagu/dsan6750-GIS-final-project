@@ -35,8 +35,7 @@ The  UN Committee on Enforced Disappearances (CED) reports that approximately 2%
 
 @cadena2019geografia notes the emergence of a forensic studies subcategory known as archaeology of terror, which arose to measure the social consequences of enforced disappearances across Latin America—most notably in Argentina, Guatemala, and Mexico. Building on this concept, Edel Cadena and Carlos Garrocho point out that prior to their 2019 study, no nationwide spatial analyses existed examining both homicides and enforced disappearances in Mexico, leaving a critical gap in empirical research on extreme violence. To fill this void, they analyzed the dynamics and geographic clustering of nearly 281,000 victims across all 2,458 Mexican municipalities between 2006 and 2017—a period spanning two presidential administrations (Felipe Calderón and Enrique Peña Nieto)—evaluating whether these violent hotspots correlated with local poverty, inequality, and social marginalization. Methodologically, the authors combined conventional non-parametric correlations with spatial statistics—specifically using Global and Local Moran’s I to map violent clusters and Jenks natural breaks to pinpoint high-priority regions for intervention.
 
-This first finding is illustrated in ![Local Moran's I cluster map](./images/Morans.jpg)
-
+This first finding is illustrated in **Local Moran's I cluster map**
 
 ![The "core" finding in @cadena2019geografia, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (*High-High* hotspots) concentrated along northern border and Pacific corridors, while *Low-Low* coldspots cluster in the southeast.](./images/Morans.jpg){#fig-morans}
 

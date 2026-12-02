@@ -295,7 +295,7 @@ background: rgba(111, 182, 239, 0.58);
 <section id="literature-review" class="level2">
 <h2 class="anchored" data-anchor-id="literature-review">Literature Review</h2>
 <p><span class="citation" data-cites="cadena2019geografia">Cadena and Garrocho (<a href="#ref-cadena2019geografia" role="doc-biblioref">2019</a>)</span> notes the emergence of a forensic studies subcategory known as archaeology of terror, which arose to measure the social consequences of enforced disappearances across Latin America—most notably in Argentina, Guatemala, and Mexico. Building on this concept, Edel Cadena and Carlos Garrocho point out that prior to their 2019 study, no nationwide spatial analyses existed examining both homicides and enforced disappearances in Mexico, leaving a critical gap in empirical research on extreme violence. To fill this void, they analyzed the dynamics and geographic clustering of nearly 281,000 victims across all 2,458 Mexican municipalities between 2006 and 2017—a period spanning two presidential administrations (Felipe Calderón and Enrique Peña Nieto)—evaluating whether these violent hotspots correlated with local poverty, inequality, and social marginalization. Methodologically, the authors combined conventional non-parametric correlations with spatial statistics—specifically using Global and Local Moran’s I to map violent clusters and Jenks natural breaks to pinpoint high-priority regions for intervention.</p>
-<p>This first finding is illustrated in <img src="./images/Morans.jpg" class="img-fluid" alt="Local Moran’s I cluster map"></p>
+<p>This first finding is illustrated in <strong>Local Moran’s I cluster map</strong></p>
 <div id="fig-morans" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-morans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -306,10 +306,6 @@ Figure&nbsp;1: The “core” finding in <span class="citation" data-cites="cade
 </figcaption>
 </figure>
 </div>
-<p>Within the political economy literature, a series of studies starting with <span class="citation" data-cites="nunn_ruggedness_2012">(<a href="#ref-nunn_ruggedness_2012" role="doc-biblioref"><strong>nunn_ruggedness_2012?</strong></a>)</span> have shown how the effects of geospatial features like “terrain ruggedness” can differ wildly (e.g., can flip signs) between African and non-African states due to the history of slave-raiding and its effect on societal levels of trust <span class="citation" data-cites="nunn_slave_2011">(<a href="#ref-nunn_slave_2011" role="doc-biblioref"><strong>nunn_slave_2011?</strong></a>)</span>. <span class="citation" data-cites="herbst_states_2000">(<a href="#ref-herbst_states_2000" role="doc-biblioref"><strong>herbst_states_2000?</strong></a>)</span> thus “zooms in” specifically on the effect of capital-to-population distance on political instability within Sub-Saharan Africa.</p>
-<p>This historically-informed focus on postcolonial state-building provides a more nuanced view, wherein the single independent variable (distance to national capital) used in studies like <span class="citation" data-cites="campante_capital_2019">(<a href="#ref-campante_capital_2019" role="doc-biblioref"><strong>campante_capital_2019?</strong></a>)</span> is disaggregated into something like “distribution of major population centers relative to national capital”.</p>
-<p>This disaggregation, in turn, allows <strong>first-order</strong> and <strong>second-order</strong> GIS measures to be used to define and test hypotheses about the relationship between geography and political instability. First, “population centers” are defined based on first-order <strong>population intensity functions</strong>: subregions whose mean population intensity is above a certain threshold are interpreted as potentially “rebellious” population centers, over which that the central government in the capital aims to maximize control<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. The <em>difficulty</em> of exerting this control is then defined based on a second-order <strong>pairwise correlation functions</strong>, where greater average distances between <em>pairs</em> of population centers are hypothesized to cause greater instability.</p>
-<p>As shown in <strong>?@fig-5-2</strong>, for example, <span class="citation" data-cites="herbst_states_2000">(<a href="#ref-herbst_states_2000" role="doc-biblioref"><strong>herbst_states_2000?</strong></a>)</span> classifies the Democratic Republic of the Congo as a state with “difficult” population density based on these criteria, since the <strong>capital</strong> and largest city (Kinshasa) in the far west of the country is extremely distant from the next two largest cities (Mbuji-Mayi near the direct center and Lubumbashi in the far southeast). In contrast, Benin’s population density is classified as “favorable”, as density decreases with almost perfect exponential decay per increase in distance from the capital (Porto-Novo) and largest city (Cotonou), both in the far south of the country.</p>
 <div class="quarto-layout-panel" data-layout-align="center" data-layout="[1,1]">
 
 </div>
@@ -384,12 +380,6 @@ Doyle, Kate, and Claire Dorfman. 2024. <span>“<a href="https://nsarchive.gwu.e
 Gravante, Tommaso. 2018. <span>“<a href="https://doi.org/10.29101/crcs.v25i77.9728">Desaparición Forzada y Trauma Cultural En México: El Movimiento de Ayotzinapa</a>.”</span> <em>Convergencia</em> 25 (77): 13–28.
 </div>
 </div>
-</section>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn1"><p>Sociologically, <span class="citation" data-cites="herbst_states_2000">(<a href="#ref-herbst_states_2000" role="doc-biblioref"><strong>herbst_states_2000?</strong></a>)</span> thus follows the “Weberian” definition of the state, as the entity possessing a monopoly over the legally-legitimized use of violence over a certain territory <span class="citation" data-cites="weber_vocation_1919">(<a href="#ref-weber_vocation_1919" role="doc-biblioref"><strong>weber_vocation_1919?</strong></a>)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
 </section>
      </main>
 <!-- /main column -->  <script id="quarto-html-after-body" type="application/javascript">

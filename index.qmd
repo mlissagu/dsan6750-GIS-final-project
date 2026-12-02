@@ -37,8 +37,8 @@ The  UN Committee on Enforced Disappearances (CED) reports that approximately 2%
 
 This first finding is illustrated in **Local Moran's I cluster map**
 
-![The "core" finding in @cadena2019geografia, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (*High-High* hotspots) concentrated along northern border and Pacific corridors, while *Low-Low* coldspots cluster in the southeast.](./images/Morans.jpg){#fig-morans}
-
+![](./images/Morans.jpg){#fig-morans}
+> The "core" finding in @cadena2019geografia, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (*High-High* hotspots) concentrated along northern border and Pacific corridors, while *Low-Low* coldspots cluster in the southeast.
 
 
 :::: {layout="[1,1]" layout-align="center"}
