@@ -9,7 +9,7 @@ authors:
 df-print: kable
 bibliography: GIS_Manuscript.bib
 csl: chicago-17-no-url.csl
-title-block-banner: "#E69F0095"
+title-block-banner: "rgba(111, 182, 239, 0.58)"
 title-block-banner-color: "black"
 format:
   html:
@@ -25,7 +25,7 @@ prefer-html: true
 
 ## Introduction
 
-According to Human Rights Watch, since 1952, Mexico experience the forced disappearances of more than 130,000 individuals. In the late 1960s, **la guerra sucia** was declared during the Cold War where the emergence of forced disappearances and "death flights" were used by the state as a means of silencing revolutionary group.[@doyle2024fifty]
+According to Human Rights Watch, since 1952, Mexico experience the forced disappearances of more than 130,000 individuals. In the late 1960s, **la guerra sucia** was declared during the Cold War where the emergence of forced disappearances and "death flights" were used by the state as a means of silencing revolutionary group. [@doyle2024fifty]
 
 This escalated with the War on Drugs commencing in the mid 2000s, with clandestine graves being uncovered up to present day. The 2014 kidnapping of 43 teaching students from Ayotzinapa, Guerrero, revealed the collusion between the military and a cartel, further demonstrating the complexities in nature of holding the responsible parties accountable.
 
