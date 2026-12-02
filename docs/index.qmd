@@ -81,9 +81,9 @@ cb_palette <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00"
 ```
 
 ```{r}
-#| label: load-eda
-merged_long_sf <- readRDS("data/merged_long_sf.rds")
-mapview(merged_long_sf, zcol="name", cex=4, label="geounit")
+# #| label: load-eda
+# merged_long_sf <- readRDS("data/merged_long_sf.rds")
+# mapview(merged_long_sf, zcol="name", cex=4, label="geounit")
 ```
 
 We then construct an **area-normalized** measure of capital-centroid distance $\text{dist}^{\textsf{AN}}$, using the formula
@@ -95,11 +95,11 @@ $$
 A plot of this measure by country looks as follows:
 
 ```{r}
-#| label: plot-area
-merged_area_sf <- readRDS("data/merged_area_sf.rds")
-# Uncomment to export to geojson
-# merged_area_sf |> st_write("data/merged_area_sf.geojson")
-mapview(merged_area_sf, zcol="scaled_dist")
+# #| label: plot-area
+# merged_area_sf <- readRDS("data/merged_area_sf.rds")
+# # Uncomment to export to geojson
+# # merged_area_sf |> st_write("data/merged_area_sf.geojson")
+# mapview(merged_area_sf, zcol="scaled_dist")
 ```
 
 If the data was too big for `mapview`, the following is the same map hosted on ArcGIS and embedded here:
@@ -110,18 +110,18 @@ If the data was too big for `mapview`, the following is the same map hosted on A
 ## Hypothesis Testing (Regression)
 
 ```{r}
-#| label: load-regression-data
-merged_sub_sf <- readRDS("data/merged_sub_sf.rds")
-merged_sub_sf |> head()
+# #| label: load-regression-data
+# merged_sub_sf <- readRDS("data/merged_sub_sf.rds")
+# merged_sub_sf |> head()
 ```
 
 ```{r}
-#| label: plot-regression
-merged_sub_sf |> ggplot(aes(x=scaled_dist, y=total_score, label=NAME_ENGLI)) +
-  geom_point() +
-  geom_smooth(method='lm', formula= y~x) +
-  geom_text(size=4, nudge_y = 0.075) +
-  theme_classic()
+# #| label: plot-regression
+# merged_sub_sf |> ggplot(aes(x=scaled_dist, y=total_score, label=NAME_ENGLI)) +
+#   geom_point() +
+#   geom_smooth(method='lm', formula= y~x) +
+#   geom_text(size=4, nudge_y = 0.075) +
+#   theme_classic()
 ```
 
 ## Discussion
