@@ -53,8 +53,7 @@ While @cadena2019geografia establishes the macro-level spatial clustering of hom
 ::::
 
 ## Methodology
-Building on earlier studies that look at big-picture municipal hotspots (Cadena & Garrocho) and local factors (Silván-Cárdenas et al.), our municipal grouping and regression will observe how reported counts line up with local traits while keeping in mind that registry numbers don't capture every case.
-
+Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts relate to victim sex composition (specifically the share of female records) and geographic patterns, while recognizing that registry totals do not capture every case and exclude masked or unallocated entries.
 
 ## Exploratory Data Analysis (EDA)
 ### Data Sources
