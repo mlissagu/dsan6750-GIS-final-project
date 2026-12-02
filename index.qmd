@@ -25,17 +25,11 @@ prefer-html: true
 
 ## Introduction
 
-Several previous studies have found robust relationships between spatial properties of a country's **capital city** and that country's propensity for ethnic and political **conflict** and **"instability"**.
+According to Human Rights Watch, since 1952, Mexico experience the forced disappearances of more than 130,000 individuals. In the late 1960s, **la guerra sucia** was declared during the Cold War where the emergence of forced disappearances and "death flights" were used by the state as a means of silencing revolutionary group.[@doyle2024fifty]
 
-Perceptions of this linkage also have an effect on "coup-proofing" decisions made by national governments. A recent BBC interview with Equatorial Guinea's President Teodoro Obiang, for example, highlighted this as a factor behind his decision to relocate the capital city:
+This escalated with the War on Drugs commencing in the mid 2000s, with clandestine graves being uncovered up to present day. The 2014 kidnapping of 43 teaching students from Ayotzinapa, Guerrero, revealed the collusion between the military and a cartel, further demonstrating the complexities in nature of holding the responsible parties accountable.
 
-> It's the remoteness of Oyala that makes it so appealing to President Obiang. In a rare interview he described how rebels had recently plotted a seaborne assault on his palace in the current capital, Malabo. 'We need a secure place for my government and for future governments. That's why we have created Oyala, to guarantee the government of Equatorial Guinea.' [@sackur_equatorial_2012]
-
-This case is far from exceptional, as an even more recent *Washington Post* article points out with respect to Myanmar's decision to move its capital from Yangon to Naypyidaw:
-
-> Analysts have described the decision as motivated by a desire to secure the military’s seat of power from any threat of protests or invasions. [@berger_myanmars_2021]
-
-Most of these studies, however, are based on observations of **conflict events**. In this study, we study the more fundamental variable of a capital's distance from the **population centroid** of the country.
+The  UN Committee on Enforced Disappearances (CED) reports that approximately 2% of disappearances are investigated and taken to court. Because of the lack of governmental support in searching for disappeared persons, several family-led collectives have emerged to seek justice and locate the remains of **los desaparecidos** such as Madres Buscadoras de Sonora, Comité Eureka de Desaparecidos during the Dirty War, and FUNDENL (Fuerzas Unidas por Nuestros Desaparecidos en Nuevo León) to name a few. 
 
 ## Literature Review
 
