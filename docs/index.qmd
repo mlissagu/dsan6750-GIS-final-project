@@ -67,7 +67,8 @@ Building on nationwide municipal hotspot mapping by Cadena and Garrocho and loca
 ** Would use 2026, however, 2026 disapperance data is not available.
 
 ```{r}
-#| label: install/load packages
+#| label: installload packages
+#| 
 # install.packages(c(
 #   "sf",
 #   "tidyverse",
@@ -91,7 +92,6 @@ library(spdep)
 Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887
 
 ```{r}
-| label: find shp files for 2025
 #find shp files
 library(fs)
 
@@ -114,7 +114,6 @@ files_1995
 
 
 ```{r}
-#| label: load shp files
 library(sf)
 library(tidyverse)
 
