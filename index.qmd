@@ -33,7 +33,7 @@ The  UN Committee on Enforced Disappearances (CED) reports that approximately 2%
 
 ## Literature Review
 
-@cadena2019geografia notes the emergence of a forensic studies subcategory known as archaeology of terror, which arose to measure the social consequences of enforced disappearances across Latin America—most notably in Argentina, Guatemala, and Mexico. Building on this concept, Edel Cadena and Carlos Garrocho point out that prior to their 2019 study, no nationwide spatial analyses existed examining both homicides and enforced disappearances in Mexico, leaving a critical gap in empirical research on extreme violence. To fill this void, they analyzed the dynamics and geographic clustering of nearly 281,000 victims across all 2,458 Mexican municipalities between 2006 and 2017—a period spanning two presidential administrations (Felipe Calderón and Enrique Peña Nieto)—evaluating whether these violent hotspots correlated with local poverty, inequality, and social marginalization. Methodologically, the authors combined conventional non-parametric correlations with spatial statistics—specifically using Global and Local Moran’s I to map violent clusters and Jenks natural breaks to pinpoint high-priority regions for intervention.
+@cadena2019geografia notes the emergence of a forensic studies subcategory known as archaeology of terror, which arose to measure the social consequences of enforced disappearances across Latin America—most notably in Argentina, Guatemala, and Mexico. Building on this concept, Edel Cadena and Carlos Garrocho point out that prior to their 2019 study, no nationwide spatial analyses existed examining both homicides and enforced disappearances in Mexico, leaving a critical gap in empirical research on extreme violence. To fill this void, they analyzed the dynamics and geographic clustering of nearly 281,000 victims across all 2,458 Mexican municipalities between 2006 and 2017, a period spanning two presidential administrations (Felipe Calderón and Enrique Peña Nieto), evaluating whether these violent hotspots correlated with local poverty, inequality, and social marginalization. Methodologically, the authors combined conventional non-parametric correlations with spatial statistics, specifically using Global and Local Moran’s I to map violent clusters and Jenks natural breaks to pinpoint high-priority regions for intervention.
 
 This first finding is illustrated in **Local Moran's I cluster map**
 
@@ -53,305 +53,506 @@ While @cadena2019geografia establishes the macro-level spatial clustering of hom
 ::::
 
 ## Methodology
-Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts relate to victim sex composition (specifically the share of female records) and geographic patterns, while recognizing that registry totals do not capture every case and exclude masked or unallocated entries.
+Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts have changed over time with available data from Instituto Nacional de Estadística y Geografía (INEGI). Specifically, looking at the distribution of disappearances in Mexico from 1995 and 2025 to observe the changes within this 30-year time span.
 
 ## Exploratory Data Analysis (EDA)
 ### Data Sources
 
 * **Disappearances Registry:** [RNPDNO dataset on data.mx](https://datamx.io/dataset/personas-desaparecidas-y-no-localizadas-en-mexico/resource/e2e8fd8b-dc10-440a-a015-473f3616c83a) (`desaparecidos.csv`).
-* **Municipal Boundaries:** [PhantomInsights/mexico-geojson on GitHub](https://github.com/PhantomInsights/mexico-geojson) ( `mexico.json`, joined via `CVEGEO`).
+* **Municipal Boundaries:** 
+[Mexico Marco Geoestadistico 1995 - INEGI](https://www.inegi.org.mx/app/mapas/default.html?p=3219&ag=00) (`Municipios_1995.shp`)(`Entidades_1995.shp`).
+
+[Mexico Marco Geoestadistico 2025 - INEGI](https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=794551163061) (`mg_2025_integrado`). 
+
+** Would use 2026, however, 2026 disapperance data is not available.
 
 ```{r}
-#| label: confidential-eda
-library(tidyverse) |> suppressPackageStartupMessages()
-library(sf) |> suppressPackageStartupMessages()
-library(mapview) |> suppressPackageStartupMessages()
-# Fixes "API Key Required" message
+#| label: install/load packages
+# install.packages(c(
+#   "sf",
+#   "tidyverse",
+#   "lubridate",
+#   "janitor",
+#   "ggplot2",
+#   "patchwork",
+#   "scales",
+  # "spdep"
+# ))
 
-df <- read.csv("data/desaparecidos.csv", stringsAsFactors = FALSE)
-
-# Dimensions and unique ID check
-cat("Rows:", nrow(df), "| Columns:", ncol(df), "| Unique ID_VICTIMA:", n_distinct(df$ID_VICTIMA), "\n")
-
-# Count true NAs/blanks and literal "CONFIDENCIAL" strings per column
-audit_tbl <- tibble(column = names(df)) |>
-  rowwise() |>
-  mutate(
-    n_na_blank = sum(is.na(df[[column]]) | trimws(as.character(df[[column]])) == ""),
-    n_confidencial = sum(toupper(trimws(as.character(df[[column]]))) == "CONFIDENCIAL"),
-    pct_confidencial = round(100 * n_confidencial / nrow(df), 2)
-  ) |>
-  ungroup()
-
-print(audit_tbl)
+library(sf)
+library(tidyverse)
+library(lubridate)
+library(janitor)
+library(ggplot2)
+library(patchwork)
+library(scales)
+library(spdep)
 ```
 Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887
 
 ```{r}
-#| label: eda-institutions-status
-# Top reporting institutions
-top_origen <- df |>
-  count(ORIGEN_REPORTE, sort = TRUE, name = "n_records") |>
-  mutate(pct = round(100 * n_records / sum(n_records), 2))
+| label: find shp files for 2025
+#find shp files
+library(fs)
 
-print(head(top_origen, 10))
-
-# Victim status breakdown
-status_tbl <- df |>
-  count(ESTATUS_VICTIMA, sort = TRUE, name = "n_records") |>
-  mutate(pct = round(100 * n_records / sum(n_records), 2))
-
-print(status_tbl)
-```
-
-The 49,149 records marked as **CONFIDENCIAL** and the 4,857 records marked **NO LOCALIZADA** will not be included in the regression model.
-```{r}
-#| label: eda-dates
-clean_date_vec <- function(x) {
-  out <- trimws(as.character(x))
-  out[is.na(out) | out == "" | toupper(out) == "CONFIDENCIAL"] <- NA_character_
-  out
-}
-
-df_dates <- df |>
-  mutate(
-    f_des = suppressWarnings(as_date(ymd_hms(clean_date_vec(FECHA_DESAPARICION), quiet = TRUE))),
-    f_reg = suppressWarnings(as_date(ymd_hms(clean_date_vec(FECHA_REGISTRO), quiet = TRUE))),
-    fecha_efectiva = coalesce(f_des, f_reg),
-    anio = year(fecha_efectiva),
-    lag_dias = as.numeric(f_reg - f_des)
-  )
-
-cat(
-  "Effective date range:",
-  as.character(min(df_dates$fecha_efectiva, na.rm = TRUE)),
-  "to",
-  as.character(max(df_dates$fecha_efectiva, na.rm = TRUE)),
-  "| Non-NA fecha_efectiva:", sum(!is.na(df_dates$fecha_efectiva)), "\n"
+files_2025 <- dir_ls(
+  "data/mg_2025_integrado/",
+  recurse = TRUE,
+  regexp = "\\.shp$"
 )
 
-print(summary(df_dates$lag_dias))
-```
-```{r}
-#| label: eda-demographics
-# Sex breakdown
-sexo_tbl <- df_dates |>
-  count(SEXO, sort = TRUE, name = "n_records") |>
-  mutate(pct = round(100 * n_records / sum(n_records), 2))
+files_2025
 
-print(sexo_tbl)
-
-# Approximate age where birth date and effective date are valid
-df_age <- df_dates |>
-  mutate(
-    f_nac = suppressWarnings(as_date(ymd(clean_date_vec(FECHA_NACIMIENTO), quiet = TRUE))),
-    edad_aprox = as.numeric(fecha_efectiva - f_nac) / 365.25
-  )
-
-cat(
-  "Non-NA f_nac:", sum(!is.na(df_age$f_nac)),
-  "| Non-NA edad_aprox:", sum(!is.na(df_age$edad_aprox)), "\n"
+files_1995 <- dir_ls(
+  "data/1995/",
+  recurse = TRUE,
+  regexp = "\\.shp$"
 )
 
-cat(
-  "Invalid ages (< 0 or > 110):",
-  sum(!is.na(df_age$edad_aprox) & (df_age$edad_aprox < 0 | df_age$edad_aprox > 110)),
-  "\n"
-)
-
-print(summary(df_age$edad_aprox))
-```
-```{r}
-df_age <- df_age |>
-  mutate(
-    edad_clean = ifelse(!is.na(edad_aprox) & (edad_aprox < 0 | edad_aprox > 110), NA_real_, edad_aprox)
-  )
-
-cat("Clean non-NA ages:", sum(!is.na(df_age$edad_clean)),
-    "| Excluded invalid ages:", sum(!is.na(df_age$edad_aprox) & is.na(df_age$edad_clean)), "\n")
-print(summary(df_age$edad_clean))
+files_1995
 ```
 
 
 ```{r}
-#| label: map-2d-municipal
-# Build 5-digit municipal code (CVEGEO) and flag unmappable or excluded records
-df_mun_prep <- df_age |>
-  mutate(
-    cve_ent_2 = sprintf("%02d", suppressWarnings(as.integer(CVE_ENT))),
-    cve_mun_3 = sprintf("%03d", suppressWarnings(as.integer(CVE_MUN))),
-    CVEGEO = paste0(cve_ent_2, cve_mun_3),
-    es_confidencial = toupper(trimws(ESTATUS_VICTIMA)) == "CONFIDENCIAL",
-    es_no_localizada = toupper(trimws(ESTATUS_VICTIMA)) == "NO LOCALIZADA",
-    es_cve_999 = !is.na(suppressWarnings(as.integer(CVE_MUN))) & as.integer(CVE_MUN) == 999,
-    es_mappable = !is.na(CVE_ENT) & !is.na(CVE_MUN) & !es_confidencial & !es_cve_999
-  )
+#| label: load shp files
+library(sf)
+library(tidyverse)
 
-cat(
-  "Total records:", nrow(df_mun_prep),
-  "| Mappable (non-CONFIDENCIAL, CVE_MUN != 999):", sum(df_mun_prep$es_mappable),
-  "| Excluded (CONFIDENCIAL / CVE_MUN == 999 / missing):", sum(!df_mun_prep$es_mappable), "\n"
+# Municipal boundaries
+municipios_2025 <- st_read(
+  "data/mg_2025_integrado/conjunto_de_datos/00mun.shp"
 )
 
-# Aggregate municipal counts (filtering to DESAPARECIDA for primary analysis)
-mun_counts <- df_mun_prep |>
-  filter(es_mappable, toupper(trimws(ESTATUS_VICTIMA)) == "DESAPARECIDA") |>
-  group_by(CVEGEO) |>
+# State boundaries
+entidades_2025 <- st_read(
+  "data/mg_2025_integrado/conjunto_de_datos/00ent.shp"
+)
+
+# INEGI 1995
+entidades_1995 <- st_read(
+  "data/1995/mge1995/Entidades_1995.shp"
+)
+
+municipios_1995 <- st_read(
+  "data/1995/mgm1995/Municipios_1995.shp"
+)
+
+```
+```{r}
+#| label: inspect 
+names(municipios_1995)
+names(municipios_2025)
+
+names(entidades_1995)
+names(entidades_2025)
+
+head(
+  st_drop_geometry(municipios_1995),
+  3
+)
+
+head(
+  st_drop_geometry(municipios_2025),
+  3
+)
+
+
+cat("Municipalities in 1995:",
+    nrow(municipios_1995), "\n")
+
+cat("Municipalities in 2025:",
+    nrow(municipios_2025), "\n")
+
+cat("States in 1995:",
+    nrow(entidades_1995), "\n")
+
+cat("States in 2025:",
+    nrow(entidades_2025), "\n")
+
+```
+```{r}
+mapa_1995 <- ggplot() +
+  geom_sf(data = municipios_1995,
+          fill = "grey90",
+          color = "white",
+          linewidth = 0.05) +
+  labs(title = "Mexico — 1995") +
+  theme_void()
+
+mapa_2025 <- ggplot() +
+  geom_sf(data = municipios_2025,
+          fill = "grey90",
+          color = "white",
+          linewidth = 0.05) +
+  labs(title = "Mexico — 2025") +
+  theme_void()
+
+mapa_1995 + mapa_2025
+```
+
+Taking a closer look at the data we can observe an increase in municipalities within Mexico, gaining 30 additional municipalities.
+
+Municipalities in 1995: 2428 
+Municipalities in 2025: 2478 
+States in 1995: 32 
+States in 2025: 32 
+
+
+
+```{r}
+#| label: check column names
+
+cat("\n--- MUNICIPIOS 1995 ---\n")
+print(names(municipios_1995))
+print(head(st_drop_geometry(municipios_1995), 2))
+
+cat("\n--- MUNICIPIOS 2025 ---\n")
+print(names(municipios_2025))
+print(head(st_drop_geometry(municipios_2025), 2))
+
+desaparecidos <- read_csv(
+  "data/desaparecidos.csv",
+  col_types = cols(.default = col_character())
+) |>
+  clean_names()
+
+cat("\n--- RNPDNO ---\n")
+print(names(desaparecidos))
+print(head(desaparecidos, 2))
+
+
+
+```
+```{r}
+#| label: clean desaparecidos dataset
+
+  desaparecidos <- desaparecidos |>
+  mutate(
+    # Convert unavailable dates to NA
+    fecha_desaparicion = na_if(
+      fecha_desaparicion,
+      "CONFIDENCIAL"
+    ),
+
+    # Parse disappearance date
+    fecha_desaparicion = ymd_hms(
+      fecha_desaparicion,
+      quiet = TRUE
+    ),
+
+    # Extract year
+    ano = year(fecha_desaparicion),
+
+    # Standardize geographic codes
+    cve_ent = str_pad(cve_ent, 2, pad = "0"),
+    cve_mun = str_pad(cve_mun, 3, pad = "0"),
+
+    # Construct geographic identifier
+    cvegeo = paste0(cve_ent, cve_mun)
+  )
+
+#check years
+  desaparecidos |>
+  count(ano, sort = TRUE) |>
+  print(n = Inf)
+
+#filter for 1995 and 2005 data
+desaparecidos |>
+  filter(ano %in% c(1995, 2025)) |>
+  count(ano)
+
+
+```
+
+```{r}
+#| label: ensure common join field
+municipios_1995 <- municipios_1995 |>
+  mutate(
+    CVE_ENT = as.character(CVE_ENT),
+    CVE_MUN = as.character(CVE_MUN),
+    CVEGEO = paste0(CVE_ENT, CVE_MUN)
+  )
+
+municipios_2025 <- municipios_2025 |>
+  mutate(
+    CVEGEO = as.character(CVEGEO)
+  )
+
+  counts <- desaparecidos |>
+  filter(
+    ano %in% c(1995, 2025),
+    cve_ent != "999",
+    cve_mun != "999",
+    !is.na(fecha_desaparicion)
+  ) |>
+  group_by(cvegeo, ano) |>
   summarise(
-    MUNICIPIO = dplyr::first(na.omit(MUNICIPIO)),
-    ENTIDAD = dplyr::first(na.omit(ENTIDAD)),
-    n_desaparecida = n(),
-    n_hombres = sum(toupper(trimws(SEXO)) == "HOMBRE", na.rm = TRUE),
-    n_mujeres = sum(toupper(trimws(SEXO)) == "MUJER", na.rm = TRUE),
-    edad_mediana = median(edad_clean, na.rm = TRUE),
+    total_desapariciones = n(),
     .groups = "drop"
   )
 
-# Load municipal boundaries (adjust path if stored in data/mexico.json)
-mex_mun <- st_read("data/mexico.json", quiet = TRUE)
+  counts |>
+  group_by(ano) |>
+  summarise(
+    total_registros = sum(total_desapariciones),
+    municipios = n()
+  )
+```
 
-# Ensure join key matches character format (adjust column name if GeoJSON uses another ID field)
-mun_sf <- mex_mun |>
-  mutate(CVEGEO = sprintf("%05d", as.integer(CVEGEO))) |>
-  left_join(mun_counts, by = "CVEGEO") |>
-  mutate(
-    n_desaparecida = replace_na(n_desaparecida, 0L),
-    n_log1p = log1p(n_desaparecida)
+```{r}
+counts_1995 <- counts |>
+  filter(ano == 1995)
+
+counts_2025 <- counts |>
+  filter(ano == 2025)
+
+mapa_1995 <- municipios_1995 |>
+  left_join(
+    counts_1995,
+    by = c("CVEGEO" = "cvegeo")
   )
 
-# Save intermediate spatial object for 3D / interactive / regression chunks
-saveRDS(mun_sf, "mun_rnpdno.rds")
-
-cat(
-  "Polygons matched with greater than 0 DESAPARECIDA records:",
-  sum(mun_sf$n_desaparecida > 0), "of", nrow(mun_sf), "\n"
-)
+mapa_2025 <- municipios_2025 |>
+  left_join(
+    counts_2025,
+    by = c("CVEGEO" = "cvegeo")
+  )
 ```
+
 ```{r}
-#| label: fig-map-2d
-#| fig-cap: "Municipal counts of DESAPARECIDA records in RNPDNO (log1p scale), joined via 5-digit CVEGEO to boundaries from PhantomInsights/mexico-geojson. Excludes 49,149 CONFIDENCIAL records, 4,857 NO LOCALIZADA records, and unallocated CVE_MUN == 999 entries."
-ggplot(mun_sf) +
-  geom_sf(aes(fill = n_log1p), color = NA) +
+#| check municipal codes
+desaparecidos |>
+  filter(ano %in% c(1995, 2025)) |>
+  group_by(ano) |>
+  summarise(
+    registros = n(),
+    estados = n_distinct(cve_ent),
+    municipios = n_distinct(cvegeo),
+    .groups = "drop"
+  )
+```
+
+After cleaning and grouping the dataset into two different datasets, 1995 and 2025, we notice there are vast differences. For 1995, only 27 disappearances were recorded distributed across 17 states and 22 municipalities. While in 2025, there are 6,862 records across 33 states and 877 municipalities. A substantial difference that does not necessarily mean a higher frequency of disappearances between the years but could be due to an increase of reportings and available data.
+
+## Hypothesis Testing
+
+```{r}
+#| label: prepare mapped dataset
+# Join 1995 counts to 1995 municipal boundaries
+mapa_1995 <- municipios_1995 |>
+  left_join(
+    counts_1995,
+    by = c("CVEGEO" = "cvegeo")
+  )
+
+# Join 2025 counts to 2025 municipal boundaries
+mapa_2025 <- municipios_2025 |>
+  left_join(
+    counts_2025,
+    by = c("CVEGEO" = "cvegeo")
+  )
+
+# # Extract Guerrero (state code 12)
+# guerrero_1995 <- mapa_1995 |>
+#   filter(CVE_ENT == "12")
+
+# guerrero_2025 <- mapa_2025 |>
+#   filter(CVE_ENT == "12")
+
+
+#create colorscale
+max_count <- max(
+  c(
+    mapa_1995$total_desapariciones,
+    mapa_2025$total_desapariciones
+  ),
+  na.rm = TRUE
+)
+
+max_count
+```
+
+```{r}
+#| label: create maps
+
+library(ggplot2)
+library(viridis)
+
+mexico_1995 <- ggplot() +
+  geom_sf(
+    data = mapa_1995,
+    aes(fill = total_desapariciones),
+    color = "white",
+    linewidth = 0.08
+  ) +
   scale_fill_viridis_c(
     option = "magma",
-    direction = -1,
-    name = "log(1 + Count)",
-    breaks = log1p(c(0, 10, 100, 1000, 5000)),
-    labels = c("0", "10", "100", "1,000", "5,000")
+    trans = "sqrt",
+    na.value = "grey90",
+    name = "Disappearances"
   ) +
-  coord_sf(expand = FALSE) +
   labs(
-    title = "Municipal Distribution of DESAPARECIDA Records (RNPDNO)",
-    subtitle = "5-digit CVEGEO join; municipal totals omit CONFIDENCIAL and CVE_MUN = 999 records",
-    caption = "Sources: RNPDNO (desaparecidos.csv) & PhantomInsights/mexico-geojson"
+    title = "Disappearances in Mexico",
+    subtitle = "1995 | INEGI municipal boundaries",
+    caption = "Sources: RNPDNO and INEGI"
   ) +
   theme_void() +
   theme(
-    plot.title = element_text(face = "bold", size = 13),
-    plot.subtitle = element_text(size = 10, color = "grey30"),
+    plot.title = element_text(
+      size = 16,
+      face = "bold"
+    ),
+    plot.subtitle = element_text(size = 11),
+    plot.caption = element_text(size = 8),
     legend.position = "right"
   )
+
+mexico_1995
+
 ```
-
-## Hypothesis Testing (Regression)
 ```{r}
-#| label: load-regression-data
-mun_reg_sf <- readRDS("mun_rnpdno.rds") |>
-  mutate(
-    pct_mujer = ifelse(n_desaparecida > 0, (n_mujeres / n_desaparecida) * 100, NA_real_),
-    scaled_x = as.numeric(scale(pct_mujer)),
-    y_val = n_log1p
-  ) |>
-  filter(!is.na(scaled_x), !is.na(y_val))
+#| label: other map
 
-fit_lm <- lm(y_val ~ scaled_x, data = mun_reg_sf)
-summary(fit_lm)
-```
-
-```{r}
-#| label: plot-regression
-# Label top municipalities so text doesn't overlap
-top_labels <- mun_reg_sf |>
-  sf::st_drop_geometry() |>
-  slice_max(order_by = n_desaparecida, n = 12)
-
-mun_reg_sf |>
-  sf::st_drop_geometry() |>
-  ggplot(aes(x = scaled_x, y = y_val)) +
-  geom_point(alpha = 0.45, color = "#2c5e8a") +
-  geom_smooth(method = "lm", formula = y ~ x, color = "#b83a2d", se = TRUE) +
-  geom_text(
-    data = top_labels,
-    aes(label = MUNICIPIO),
-    size = 3.5,
-    nudge_y = 0.12,
-    check_overlap = TRUE
+mexico_2025 <- ggplot() +
+  geom_sf(
+    data = mapa_2025,
+    aes(fill = total_desapariciones),
+    color = "white",
+    linewidth = 0.08
+  ) +
+  scale_fill_viridis_c(
+    option = "magma",
+    trans = "sqrt",
+    na.value = "grey90",
+    name = "Disappearances"
   ) +
   labs(
-    title = "Municipal OLS Check: log(1 + DESAPARECIDA) vs. Scaled Predictor",
-    x = "Scaled Predictor (z-score)",
-    y = "log(1 + DESAPARECIDA Count)"
+    title = "Disappearances in Mexico",
+    subtitle = "2025 | INEGI municipal boundaries",
+    caption = "Sources: RNPDNO and INEGI"
   ) +
-  theme_classic()
-```
-```{r}
-#| label: map-3d-municipal
-#| eval: false
-# install.packages("rayshader")
-options(rgl.useNULL = TRUE)
-library(rgl)
-library(rayshader)
+  theme_void() +
+  theme(
+    plot.title = element_text(
+      size = 16,
+      face = "bold"
+    ),
+    plot.subtitle = element_text(size = 11),
+    plot.caption = element_text(size = 8),
+    legend.position = "right"
+  )
 
-mun_3d_sf <- mun_sf |>
+mexico_2025
+
+
+```
+
+#### Performing a Spatial CLustering Analysis
+```{r}
+#municipalities with missing count
+mapa_2025 |>
+  summarise(
+    total_municipalities = n(),
+    with_records = sum(!is.na(total_desapariciones)),
+    without_records = sum(is.na(total_desapariciones))
+  )
+
+# treating municipalities without matching regions as having a 0 count
+mapa_2025 <- mapa_2025 |>
   mutate(
-    elev_val = n_log1p,
-    label_tier = cut(
-      n_desaparecida,
-      breaks = c(-Inf, 0, 10, 50, 250, 1000, Inf),
-      labels = c("0", "1–10", "11–50", "51–250", "251–1,000", "1,000+")
+    total_desapariciones = coalesce(
+      total_desapariciones, 0
     )
   )
 
-gg_3d <- ggplot(mun_3d_sf) +
-  geom_sf(aes(fill = elev_val), color = NA) +
-  scale_fill_viridis_c(
-    option = "magma",
-    direction = -1,
-    name = "log(1 + Count)"
-  ) +
-  coord_sf(expand = FALSE) +
-  labs(
-    title = "3D Municipal Elevation of DESAPARECIDA Records",
-    subtitle = "Extruded by log(1 + Count); excludes CONFIDENCIAL & CVE_MUN = 999"
-  ) +
-  theme_void() +
-  theme(legend.position = "right")
+```
 
-plot_gg(
-  gg_3d,
-  multicore = FALSE,
-  width = 7,
-  height = 5,
-  scale = 120,
-  windowsize = c(1200, 900),
-  zoom = 0.65,
-  phi = 35,
-  theta = 0
+```{r}
+#| construct spatial weights matrix
+# Create spatial neighbors
+neighbors <- poly2nb(
+  mapa_2025,
+  queen = TRUE
 )
 
-# Save a static snapshot for Quarto rendering
-render_snapshot("map_3d_rnpdno.png", clear = FALSE)
+# Convert neighbors into spatial weights
+pesos <- nb2listw(
+  neighbors,
+  style = "W",
+  zero.policy = TRUE
+)
 ```
+
 ```{r}
-#| label: fig-map-3d
-#| fig-cap: "3D municipal elevation of DESAPARECIDA records in RNPDNO (log1p scale). Excludes CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN == 999 entries."
-#| out-width: "90%"
-knitr::include_graphics("map_3d_rnpdno.png")
+summary(neighbors)
+```
+
+```{r}
+set.seed(123)
+
+moran_global <- moran.mc(
+  x = mapa_2025$total_desapariciones,
+  listw = pesos,
+  nsim = 999,
+  zero.policy = TRUE
+)
+
+print(moran_global)
+```
+
+```{r}
+# Extract simulated Moran's I values
+simulated_values <- moran_global$res
+
+# Observed Moran's I
+observed_value <- moran_global$statistic
+
+# Create data frame
+moran_data <- data.frame(
+  moran_i = simulated_values
+)
+
+# Plot
+ggplot(moran_data, aes(x = moran_i)) +
+  geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = observed_value,
+    color = "red",
+    linewidth = 1.2,
+    linetype = "dashed"
+  ) +
+  labs(
+    title = "Global Moran's I — Mexico, 2025",
+    subtitle = paste(
+      "Observed Moran's I:",
+      round(observed_value, 4)
+    ),
+    x = "Simulated Moran's I",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+
+
+cat("Observed Moran's I:", moran_global$statistic, "\n")
+cat("Expected Moran's I:", moran_global$estimate, "\n")
+cat("P-value:", moran_global$p.value, "\n")
 ```
 
 ## Discussion
-The regression tests whether a municipality with a higher share of female disappearance records (pct_mujer) also tends to have more total DESAPARECIDA cases (log1p(n_desaparecida)), and the answer is no ($\hat{\beta} = -0.028$, $p = 0.434$, $R^2 < 0.01$). On the scatter plot, the red trend line is nearly flat, showing no clear link between female share and overall case counts. Municipalities with only a few total cases line up in vertical columns and curved bands because a tiny number of cases can only make a few possible percentages (like 0%, 50%, or 100%), while the highest-count places sit well above the line.
+A preliminary comparison of the spatial distribution of recorded disappearances in Mexico in 1995 and 2025 suggests differences in their geographic concentration. The 1995 map displays a relatively sparse distribution, with several distinct concentrations along the northern border. In contrast, the 2025 map presents a more geographically dispersed pattern, with visible concentrations along the western coast, central Mexico, and southern regions of the country.
+
+These patterns may indicate changes in the geographic distribution of recorded disappearances over time. However, the differences should be interpreted cautiously, as variations in registry coverage, reporting practices, population distribution, and municipal boundaries may influence the observed patterns. Further analysis is necessary to determine whether these spatial differences reflect changes in disappearance patterns or improvements in their documentation.
+
+To further investigate the geographic distribution of disappearances, a Global Moran's I analysis was conducted using the 2025 data. Municipal disappearance records were aggregated using geographic identifiers and joined to INEGI's 2025 municipal boundaries. Queen contiguity spatial weights were then constructed to examine spatial relationships between neighboring municipalities. The analysis produced a positive Moran's I statistic of 0.1838, with a permutation-based p-value of 0.001, indicating statistically significant positive spatial autocorrelation.
+
+This finding suggests that municipalities with similar levels of recorded disappearances tend to be geographically clustered rather than randomly distributed across the country. In particular, municipalities with relatively high recorded counts tend to be located near other municipalities with similarly high counts, while municipalities with lower counts tend to be surrounded by municipalities with lower counts.
 
 ## Conclusion
 
- Overall, female share alone does not explain why some municipalities record more disappearances than others, especially given missing/masked records (CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN = 999) and neighboring-area effects that a simple chart does not capture.
+Overall, the preliminary mapping and spatial autocorrelation results provide evidence of geographic clustering in the distribution of recorded disappearances in Mexico in 2025. While the Global Moran's I confirms the presence of a statistically significant spatial pattern at the national level, further local spatial analysis is necessary to identify the specific municipalities and regions contributing to these concentrations. Particular attention may be given to Guerrero as a potential case study for examining regional patterns of disappearances.
+
+It is important to note that this analysis examines recorded disappearance counts rather than population-adjusted rates.
