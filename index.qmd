@@ -320,7 +320,7 @@ mapa_2025 <- municipios_2025 |>
 ```
 
 ```{r}
-#| check municipal codes
+#check municipal codes
 desaparecidos |>
   filter(ano %in% c(1995, 2025)) |>
   group_by(ano) |>
