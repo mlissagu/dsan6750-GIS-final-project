@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="quarto-1.10.18" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+
+
+<title>Desapariciones en Mexico</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<!-- htmldependencies:E3FAD763 -->
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: black;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: black;
+background: rgba(111, 182, 239, 0.58);
+      }
+</style>
+<script type='module' src='https://js.arcgis.com/4.34/embeddable-components/'></script>
+
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <div id="quarto-toc-target"></div>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default toc-left">
+  <div class="quarto-title-banner">
+    <div class="quarto-title column-body">
+      <h1 class="title">Desapariciones en Mexico</h1>
+            <p class="subtitle lead">PPOL 6805 / DSAN 6750: GIS for Spatial Data Science</p>
+          </div>
+
+    
+    <div class="quarto-title-meta-container">
+      <div class="quarto-title-meta-column-start">
+            <div class="quarto-title-meta-author">
+          <div class="quarto-title-meta-heading">Author</div>
+          <div class="quarto-title-meta-heading">Affiliation</div>
+          
+                <div class="quarto-title-meta-contents">
+            <p class="author">Melissa Lima <a href="mailto:ml2275@georgetown.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+          </div>
+                <div class="quarto-title-meta-contents">
+                    <p class="affiliation">
+                        Georgetown University
+                      </p>
+                  </div>
+                    </div>
+        
+        <div class="quarto-title-meta">
+
+                      
+          
+                
+              </div>
+      </div>
+      <div class="quarto-title-meta-column-end quarto-other-formats-target">
+      </div>
+    </div>
+
+
+
+    <div class="quarto-other-links-text-target">
+    </div>  </div>
+</header>
+
+  
+
+<nav id="TOC" role="doc-toc">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+  <li><a href="#literature-review" id="toc-literature-review">Literature Review</a></li>
+  <li><a href="#methodology" id="toc-methodology">Methodology</a></li>
+  <li><a href="#exploratory-data-analysis-eda" id="toc-exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a>
+  <ul>
+  <li><a href="#data-sources" id="toc-data-sources">Data Sources</a></li>
+  </ul></li>
+  <li><a href="#hypothesis-testing" id="toc-hypothesis-testing">Hypothesis Testing</a></li>
+  <li><a href="#discussion" id="toc-discussion">Discussion</a></li>
+  <li><a href="#conclusion" id="toc-conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+<section id="introduction" class="level2">
+<h2>Introduction</h2>
+<p>According to Human Rights Watch, since 1952, Mexico experience the forced disappearances of more than 130,000 individuals. In the late 1960s, <strong>la guerra sucia</strong> was declared during the Cold War where the emergence of forced disappearances and “death flights” were used by the state as a means of silencing revolutionary group. <span class="citation" data-cites="doyle2024fifty">(<a href="#ref-doyle2024fifty" role="doc-biblioref">Doyle and Dorfman 2024</a>)</span></p>
+<p>This escalated with the War on Drugs commencing in the mid 2000s, with clandestine graves being uncovered up to present day. The 2014 kidnapping of 43 teaching students from Ayotzinapa, Guerrero, revealed the collusion between the military and a cartel, further demonstrating the complexities in nature of holding the responsible parties accountable. <span class="citation" data-cites="gravante2018desaparicion">(<a href="#ref-gravante2018desaparicion" role="doc-biblioref">Gravante 2018</a>)</span></p>
+<p>The UN Committee on Enforced Disappearances (CED) reports that approximately 2% of disappearances are investigated and taken to court. Because of the lack of governmental support in searching for disappeared persons, several family-led collectives have emerged to seek justice and locate the remains of <strong>los desaparecidos</strong> such as Madres Buscadoras de Sonora, Comité Eureka de Desaparecidos during the Dirty War, and FUNDENL (Fuerzas Unidas por Nuestros Desaparecidos en Nuevo León) to name a few.</p>
+</section>
+<section id="literature-review" class="level2">
+<h2>Literature Review</h2>
+<p><span class="citation" data-cites="cadena2019geografia">Cadena and Garrocho (<a href="#ref-cadena2019geografia" role="doc-biblioref">2019</a>)</span> notes the emergence of a forensic studies subcategory known as archaeology of terror, which arose to measure the social consequences of enforced disappearances across Latin America—most notably in Argentina, Guatemala, and Mexico. Building on this concept, Edel Cadena and Carlos Garrocho point out that prior to their 2019 study, no nationwide spatial analyses existed examining both homicides and enforced disappearances in Mexico, leaving a critical gap in empirical research on extreme violence. To fill this void, they analyzed the dynamics and geographic clustering of nearly 281,000 victims across all 2,458 Mexican municipalities between 2006 and 2017, a period spanning two presidential administrations (Felipe Calderón and Enrique Peña Nieto), evaluating whether these violent hotspots correlated with local poverty, inequality, and social marginalization. Methodologically, the authors combined conventional non-parametric correlations with spatial statistics, specifically using Global and Local Moran’s I to map violent clusters and Jenks natural breaks to pinpoint high-priority regions for intervention.</p>
+<p>This first finding is illustrated in <strong>Local Moran’s I cluster map</strong></p>
+<p><img src="./images/Morans.jpg" id="fig-morans" class="img-fluid" /> The “core” finding in <span class="citation" data-cites="cadena2019geografia">Cadena and Garrocho (<a href="#ref-cadena2019geografia" role="doc-biblioref">2019</a>)</span>, where extreme violence is not randomly distributed across Mexico, but forms statistically significant cross-border municipal clusters (<em>High-High</em> hotspots) concentrated along northern border and Pacific corridors, while <em>Low-Low</em> coldspots cluster in the southeast.</p>
+<p>While <span class="citation" data-cites="cadena2019geografia">Cadena and Garrocho (<a href="#ref-cadena2019geografia" role="doc-biblioref">2019</a>)</span> establishes the macro-level spatial clustering of homicides and enforced disappearances across all 2,458 Mexican municipalities between 2006 and 2017, subsequent geospatial research has scaled these spatial-clustering methods down to localized forensic search efforts. Building on earlier quantitative examinations of disappearance records <span class="citation" data-cites="merino_desaparecidos_2015">(<a href="#ref-merino_desaparecidos_2015" role="doc-biblioref">Merino, Zarkin, and Fierro 2015</a>)</span>, <span class="citation" data-cites="silvancardenas2022geospatial">Silván-Cárdenas, Alegre-Mondragón, and Ruiz-Reyes (<a href="#ref-silvancardenas2022geospatial" role="doc-biblioref">2022</a>)</span> applies point-pattern spatial clustering and “clandestine space” modeling to 52 known grave sites, already located by the local attorney general’s office (<em>Fiscalía General del Estado</em>), in Baja California (a border state identified as a high-incidence zone in Cadena and Garrocho’s national analysis). By combining these point-pattern techniques and integrating spatial autocorrelation with urban accessibility constraints (within 39 minutes of urban settlements), Silván-Cárdenas et al. narrow probable search areas for clandestine graves to less than 10 percent of the regional terrain, demonstrating how municipal-scale violence mapping can be operationalized into targeted forensic recovery models.</p>
+<div data-layout-align="center">
+<p><img src="./images/ClandestineApp.png" id="fig-csapp" class="img-fluid" /> To make this model interactive, the authors built the Espacio Clandestino web application in Google Earth Engine (GEE) Apps, allowing users to calibrate model parameters such as: travel time, visibility, model curvature, and inter-grave distance.</p>
+</div>
+</section>
+<section id="methodology" class="level2">
+<h2>Methodology</h2>
+<p>Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts have changed over time with available data from Instituto Nacional de Estadística y Geografía (INEGI). Specifically, looking at the distribution of disappearances in Mexico from 1995 and 2025 to observe the changes within this 30-year time span.</p>
+</section>
+<section id="exploratory-data-analysis-eda" class="level2">
+<h2>Exploratory Data Analysis (EDA)</h2>
+<section id="data-sources" class="level3">
+<h3>Data Sources</h3>
+<ul>
+<li><strong>Disappearances Registry:</strong> <a href="https://datamx.io/dataset/personas-desaparecidas-y-no-localizadas-en-mexico/resource/e2e8fd8b-dc10-440a-a015-473f3616c83a">RNPDNO dataset on data.mx</a> (<code>desaparecidos.csv</code>).</li>
+<li><strong>Municipal Boundaries:</strong> <a href="https://www.inegi.org.mx/app/mapas/default.html?p=3219&amp;ag=00">Mexico Marco Geoestadistico 1995 - INEGI</a> (<code>Municipios_1995.shp</code>)(<code>Entidades_1995.shp</code>).</li>
+</ul>
+<p><a href="https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=794551163061">Mexico Marco Geoestadistico 2025 - INEGI</a> (<code>mg_2025_integrado</code>).</p>
+<p>** Would use 2026, however, 2026 disapperance data is not available.</p>
+<p>Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>data/mg_2025_integrado/conjunto_de_datos/00a.shp
+data/mg_2025_integrado/conjunto_de_datos/00ent.shp
+data/mg_2025_integrado/conjunto_de_datos/00l.shp
+data/mg_2025_integrado/conjunto_de_datos/00lpr.shp
+data/mg_2025_integrado/conjunto_de_datos/00mun.shp</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>data/1995/mge1995/Entidades_1995.shp  data/1995/mgm1995/Municipios_1995.shp </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `00mun&#39; from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/mg_2025_integrado/conjunto_de_datos/00mun.shp&#39; 
+  using driver `ESRI Shapefile&#39;
+Simple feature collection with 2478 features and 4 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 911292 ymin: 319149.1 xmax: 4083063 ymax: 2349615
+Projected CRS: MEXICO_ITRF_2008_LCC</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `00ent&#39; from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/mg_2025_integrado/conjunto_de_datos/00ent.shp&#39; 
+  using driver `ESRI Shapefile&#39;
+Simple feature collection with 32 features and 3 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 911292 ymin: 319149.1 xmax: 4083063 ymax: 2349615
+Projected CRS: MEXICO_ITRF_2008_LCC</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `Entidades_1995&#39; from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/1995/mge1995/Entidades_1995.shp&#39; 
+  using driver `ESRI Shapefile&#39;
+Simple feature collection with 32 features and 4 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 907821.8 ymin: 319149.1 xmax: 4083016 ymax: 2349608
+Projected CRS: North_America_Lambert_Conformal_Conic</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Reading layer `Municipios_1995&#39; from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/1995/mgm1995/Municipios_1995.shp&#39; 
+  using driver `ESRI Shapefile&#39;
+Simple feature collection with 2428 features and 6 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 907821.8 ymin: 319149.1 xmax: 4083016 ymax: 2349608
+Projected CRS: North_America_Lambert_Conformal_Conic</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;COUNT&quot;    &quot;CVE_ENT&quot;  &quot;NOM_ENT&quot;  &quot;CVE_MUN&quot;  &quot;NOM_MUN&quot;  &quot;OID&quot;      &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;CVEGEO&quot;   &quot;CVE_ENT&quot;  &quot;CVE_MUN&quot;  &quot;NOMGEO&quot;   &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;CVE_ENT&quot;  &quot;COUNT&quot;    &quot;NOM_ENT&quot;  &quot;OID&quot;      &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;CVEGEO&quot;   &quot;CVE_ENT&quot;  &quot;NOMGEO&quot;   &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">COUNT</th>
+<th style="text-align: left;">CVE_ENT</th>
+<th style="text-align: left;">NOM_ENT</th>
+<th style="text-align: left;">CVE_MUN</th>
+<th style="text-align: left;">NOM_MUN</th>
+<th style="text-align: right;">OID</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">001</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">002</td>
+<td style="text-align: left;">Asientos</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">003</td>
+<td style="text-align: left;">Calvillo</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">CVEGEO</th>
+<th style="text-align: left;">CVE_ENT</th>
+<th style="text-align: left;">CVE_MUN</th>
+<th style="text-align: left;">NOMGEO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">01001</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">001</td>
+<td style="text-align: left;">Aguascalientes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">01008</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">008</td>
+<td style="text-align: left;">San José de Gracia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">01011</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">011</td>
+<td style="text-align: left;">San Francisco de los Romo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Municipalities in 1995: 2428 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Municipalities in 2025: 2478 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>States in 1995: 32 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>States in 2025: 32 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="index_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" width="672" /></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Taking a closer look at the data we can observe an increase in municipalities within Mexico, gaining 30 additional municipalities.</p>
+<p>Municipalities in 1995: 2428 Municipalities in 2025: 2478 States in 1995: 32 States in 2025: 32</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- MUNICIPIOS 1995 ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;COUNT&quot;    &quot;CVE_ENT&quot;  &quot;NOM_ENT&quot;  &quot;CVE_MUN&quot;  &quot;NOM_MUN&quot;  &quot;OID&quot;      &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  COUNT CVE_ENT        NOM_ENT CVE_MUN        NOM_MUN OID
+1     1      01 Aguascalientes     001 Aguascalientes   1
+2     1      01 Aguascalientes     002       Asientos   2</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- MUNICIPIOS 2025 ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] &quot;CVEGEO&quot;   &quot;CVE_ENT&quot;  &quot;CVE_MUN&quot;  &quot;NOMGEO&quot;   &quot;geometry&quot;</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  CVEGEO CVE_ENT CVE_MUN             NOMGEO
+1  01001      01     001     Aguascalientes
+2  01008      01     008 San José de Gracia</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- RNPDNO ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] &quot;id_victima&quot;         &quot;origen_reporte&quot;     &quot;fecha_nacimiento&quot;  
+ [4] &quot;sexo&quot;               &quot;fecha_desaparicion&quot; &quot;fecha_registro&quot;    
+ [7] &quot;estatus_victima&quot;    &quot;cve_ent&quot;            &quot;entidad&quot;           
+[10] &quot;cve_mun&quot;            &quot;municipio&quot;         </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 11
+  id_victima            origen_reporte fecha_nacimiento sexo  fecha_desaparicion
+  &lt;chr&gt;                 &lt;chr&gt;          &lt;chr&gt;            &lt;chr&gt; &lt;chr&gt;             
+1 D49C001E-41E4-45B7-B… FISCALIA GENE… CONFIDENCIAL     CONF… CONFIDENCIAL      
+2 2D2B5CD4-7AF7-48C3-8… COMISION LOCA… 1971-06-13       HOMB… 2025-09-28 04:40:…
+# ℹ 6 more variables: fecha_registro &lt;chr&gt;, estatus_victima &lt;chr&gt;,
+#   cve_ent &lt;chr&gt;, entidad &lt;chr&gt;, cve_mun &lt;chr&gt;, municipio &lt;chr&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 63 × 2
+     ano     n
+   &lt;dbl&gt; &lt;int&gt;
+ 1    NA 57309
+ 2  2024  8044
+ 3  2025  6862
+ 4  2023  5378
+ 5  2017  4754
+ 6  2019  4594
+ 7  2020  4555
+ 8  2011  4362
+ 9  2022  4160
+10  2016  4003
+11  2018  3830
+12  2013  3795
+13  2014  3759
+14  2021  3748
+15  2010  3508
+16  2012  3447
+17  2015  3169
+18  2009  1392
+19  2008   855
+20  2007   686
+21  1974   264
+22  2006   175
+23  1977   111
+24  1976   102
+25  2005    98
+26  2004    73
+27  1975    70
+28  2002    70
+29  1978    58
+30  2003    58
+31  2000    53
+32  2001    51
+33  1998    37
+34  1973    36
+35  1972    34
+36  1999    32
+37  1981    30
+38  1996    29
+39  1995    27
+40  1997    22
+41  1993    20
+42  1994    20
+43  1992    19
+44  1971    18
+45  1991    17
+46  1982    16
+47  1989    16
+48  1979    14
+49  1980    14
+50  1983    14
+51  1987    14
+52  1988    12
+53  1990    12
+54  1985    10
+55  1984     9
+56  1986     7
+57  1967     3
+58  1968     3
+59  1970     3
+60  1961     2
+61  1969     2
+62  1962     1
+63  1964     1</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6862</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">total_registros</th>
+<th style="text-align: right;">municipios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6805</td>
+<td style="text-align: right;">869</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">registros</th>
+<th style="text-align: right;">estados</th>
+<th style="text-align: right;">municipios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6862</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">877</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>After cleaning and grouping the dataset into two different datasets, 1995 and 2025, we notice there are vast differences. For 1995, only 27 disappearances were recorded distributed across 17 states and 22 municipalities. While in 2025, there are 6,862 records across 33 states and 877 municipalities. A substantial difference that does not necessarily mean a higher frequency of disappearances between the years but could be due to an increase of reportings and available data.</p>
+</section>
+</section>
+<section id="hypothesis-testing" class="level2">
+<h2>Hypothesis Testing</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 315</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="index_files/figure-html/create%20maps-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/create%20maps-1.png" class="img-fluid" width="672" /></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="index_files/figure-html/other%20map-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/other%20map-1.png" class="img-fluid" width="672" /></a></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="performing-a-spatial-clustering-analysis" class="level4">
+<h4>Performing a Spatial CLustering Analysis</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 16%" />
+<col style="width: 19%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">total_municipalities</th>
+<th style="text-align: right;">with_records</th>
+<th style="text-align: right;">without_records</th>
+<th style="text-align: left;">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2478</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">1609</td>
+<td style="text-align: left;">MULTIPOLYGON (((1158689 767…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Neighbour list object:
+Number of regions: 2478 
+Number of nonzero links: 14506 
+Percentage nonzero weights: 0.2362354 
+Average number of links: 5.853914 
+Link number distribution:
+
+  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  19  20  22 
+  9  64 205 399 515 468 326 235 143  50  26  17   5   4   3   3   1   1   1   3 
+9 least connected regions:
+20 177 251 997 1271 1349 1463 1893 1930 with 1 link
+3 most connected regions:
+1048 1082 1170 with 22 links</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Monte-Carlo simulation of Moran I
+
+data:  mapa_2025$total_desapariciones 
+weights: pesos  
+number of simulations + 1: 1000 
+
+statistic = 0.18378, observed rank = 1000, p-value = 0.001
+alternative hypothesis: greater</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="index_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" width="672" /></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Observed Moran&#39;s I: 0.1837808 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Expected Moran&#39;s I: </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P-value: 0.001 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="discussion" class="level2">
+<h2>Discussion</h2>
+<p>A preliminary comparison of the spatial distribution of recorded disappearances in Mexico in 1995 and 2025 suggests differences in their geographic concentration. The 1995 map displays a relatively sparse distribution, with several distinct concentrations along the northern border. In contrast, the 2025 map presents a more geographically dispersed pattern, with visible concentrations along the western coast, central Mexico, and southern regions of the country.</p>
+<p>These patterns may indicate changes in the geographic distribution of recorded disappearances over time. However, the differences should be interpreted cautiously, as variations in registry coverage, reporting practices, population distribution, and municipal boundaries may influence the observed patterns. Further analysis is necessary to determine whether these spatial differences reflect changes in disappearance patterns or improvements in their documentation.</p>
+<p>To further investigate the geographic distribution of disappearances, a Global Moran’s I analysis was conducted using the 2025 data. Municipal disappearance records were aggregated using geographic identifiers and joined to INEGI’s 2025 municipal boundaries. Queen contiguity spatial weights were then constructed to examine spatial relationships between neighboring municipalities. The analysis produced a positive Moran’s I statistic of 0.1838, with a permutation-based p-value of 0.001, indicating statistically significant positive spatial autocorrelation.</p>
+<p>This finding suggests that municipalities with similar levels of recorded disappearances tend to be geographically clustered rather than randomly distributed across the country. In particular, municipalities with relatively high recorded counts tend to be located near other municipalities with similarly high counts, while municipalities with lower counts tend to be surrounded by municipalities with lower counts.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2>Conclusion</h2>
+<p>Overall, the preliminary mapping and spatial autocorrelation results provide evidence of geographic clustering in the distribution of recorded disappearances in Mexico in 2025. While the Global Moran’s I confirms the presence of a statistically significant spatial pattern at the national level, further local spatial analysis is necessary to identify the specific municipalities and regions contributing to these concentrations. Particular attention may be given to Guerrero as a potential case study for examining regional patterns of disappearances.</p>
+<p>It is important to note that this analysis examines recorded disappearance counts rather than population-adjusted rates.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-cadena2019geografia" class="csl-entry" role="listitem">
+Cadena, Edel, and Carlos Garrocho. 2019. <span>“<a href="https://doi.org/10.22185/24487147.2019.102.37">Geografía Del Terror: Homicidios y Desapariciones Forzadas En Los Municipios de México 2006-2017</a>.”</span> <em>Papeles de Población</em> 25 (102): 219–73.
+</div>
+<div id="ref-doyle2024fifty" class="csl-entry" role="listitem">
+Doyle, Kate, and Claire Dorfman. 2024. <span>“<a href="https://nsarchive.gwu.edu/briefing-book/mexico/2024-12-20/fifty-years-silence-mexico-faces-legacy-its-dirty-war">Fifty Years of Silence: Mexico Faces the Legacy of Its Dirty War</a>.”</span> George Washington University; National Security Archive. December 20, 2024.
+</div>
+<div id="ref-gravante2018desaparicion" class="csl-entry" role="listitem">
+Gravante, Tommaso. 2018. <span>“<a href="https://doi.org/10.29101/crcs.v25i77.9728">Desaparición Forzada y Trauma Cultural En México: El Movimiento de Ayotzinapa</a>.”</span> <em>Convergencia</em> 25 (77): 13–28.
+</div>
+<div id="ref-merino_desaparecidos_2015" class="csl-entry" role="listitem">
+Merino, JosÃ©, Jessica Zarkin, and Eduardo Fierro. 2015. <span>“<a href="https://link.gale.com/apps/doc/A405677927/AONE?u=wash43584&amp;sid=googleScholarFullText&amp;xid=53db3e4c">Desaparecidos</a>.”</span> <em>Nexos: Sociedad, Ciencia, Literatura</em> 37 (445): 11+.
+</div>
+<div id="ref-silvancardenas2022geospatial" class="csl-entry" role="listitem">
+Silván-Cárdenas, José L., Ana J. Alegre-Mondragón, and Jorge Ruiz-Reyes. 2022. <span>“Geospatial Analysis of Clandestine Graves in Baja California: New Approaches for the Search of Missing Persons in Mexico.”</span> In <em>Advances in Geospatial Data Science</em>, edited by Rodrigo Tapia-McClung, Oscar Sánchez-Siordia, Karime González-Zuccolotto, and Hugo Carlos-Martí nez, 29–39. Cham: Springer International Publishing.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id = "quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+</body>
+
+</html>
