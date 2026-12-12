@@ -468,7 +468,7 @@ mapa_2025 <- mapa_2025 |>
 ```
 
 ```{r}
-#| construct spatial weights matrix
+#construct spatial weights matrix
 # Create spatial neighbors
 neighbors <- poly2nb(
   mapa_2025,
