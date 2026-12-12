@@ -82,45 +82,13 @@ background: rgba(111, 182, 239, 0.58);
 </style>
 <script type="module" src="https://js.arcgis.com/4.34/embeddable-components/"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="style.css">
 <meta name="citation_title" content="Desapariciones en Mexico">
 <meta name="citation_author" content="Melissa Lima">
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=Geospatial analysis of clandestine graves in baja california: New approaches for the search of missing persons in mexico;,citation_abstract=Clandestine graves are an expression of extreme violence whose findings have increased in Mexico in recent years. In this paper we use two concepts already studied: spatial clustering and clandestine space and integrate them into a spatial model within a web application, with the aim of improving the previous model by reducing the areas with the highest probability of finding more clandestine graves in Baja California (BC), based on information from 52 grave points already located by the local attorney general’s office. The results confirm that, by incorporating the analysis of point patterns, the search area is substantially reduced ($${&amp;amp;amp;lt;}10\%$$&amp;lt;10%). The model ensures that the final search areas will be within practical distances from most urban settlements, 39&nbsp;min in the case of BC.;,citation_author=José L. Silván-Cárdenas;,citation_author=Ana J. Alegre-Mondragón;,citation_author=Jorge Ruiz-Reyes;,citation_editor=Rodrigo Tapia-McClung;,citation_editor=Oscar Sánchez-Siordia;,citation_editor=Karime González-Zuccolotto;,citation_editor=Hugo Carlos-Martí nez;,citation_publication_date=2022;,citation_cover_date=2022;,citation_year=2022;,citation_isbn=978-3-030-98096-2;,citation_conference_title=Advances in geospatial data science;,citation_conference=Springer International Publishing;">
-<meta name="citation_reference" content="citation_title=Desaparición y gubernamentalidad en méxico;,citation_author=Pilar Calveiro;,citation_publication_date=2021;,citation_cover_date=2021;,citation_year=2021;,citation_fulltext_html_url=http://www.scielo.org.mx/scielo.php?script=sci_arttext&amp;amp;amp;pid=S1405-09272021000100017&amp;lng=es&amp;nrm=iso;,citation_issue=56;,citation_doi=10.48102/hyg.vi56.355;,citation_issn=1405-0927;,citation_journal_title=Historia y Grafía;">
 <meta name="citation_reference" content="citation_title=Desaparecidos;,citation_author=JosÃ© Merino;,citation_author=Jessica Zarkin;,citation_author=Eduardo Fierro;,citation_publication_date=2015-01;,citation_cover_date=2015-01;,citation_year=2015;,citation_fulltext_html_url=https://link.gale.com/apps/doc/A405677927/AONE?u=wash43584&amp;amp;amp;sid=googleScholarFullText&amp;xid=53db3e4c;,citation_issue=445;,citation_issn=01851535;,citation_volume=37;,citation_journal_title=Nexos: Sociedad, Ciencia, Literatura;">
-<meta name="citation_reference" content="citation_title=World report 2026: mexico;,citation_author=Human Rights Watch;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://www.hrw.org/world-report/2026/country-chapters/mexico;,citation_technical_report_institution=Human Rights Watch;">
-<meta name="citation_reference" content="citation_title=Ni vivos ni muertos: La desaparición forzada en méxico como estrategia de terror;,citation_author=Federico Mastrogiovanni;,citation_publication_date=2014;,citation_cover_date=2014;,citation_year=2014;">
 <meta name="citation_reference" content="citation_title=Desaparición forzada y trauma cultural en méxico: El movimiento de ayotzinapa;,citation_author=Tommaso Gravante;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=http://www.scielo.org.mx/scielo.php?script=sci_arttext&amp;amp;amp;pid=S1405-14352018000200013&amp;lng=es&amp;nrm=iso;,citation_issue=77;,citation_doi=10.29101/crcs.v25i77.9728;,citation_issn=2448-5799;,citation_volume=25;,citation_journal_title=Convergencia;">
 <meta name="citation_reference" content="citation_title=Geografía del terror: Homicidios y desapariciones forzadas en los municipios de méxico 2006-2017;,citation_author=Edel Cadena;,citation_author=Carlos Garrocho;,citation_publication_date=2019;,citation_cover_date=2019;,citation_year=2019;,citation_fulltext_html_url=https://www.scielo.org.mx/scielo.php?pid=S1405-74252019000400219&amp;amp;amp;script=sci_arttext;,citation_issue=102;,citation_doi=10.22185/24487147.2019.102.37;,citation_volume=25;,citation_journal_title=Papeles de Población;">
 <meta name="citation_reference" content="citation_title=Fifty years of silence: Mexico faces the legacy of its dirty war;,citation_author=Kate Doyle;,citation_author=Claire Dorfman;,citation_publication_date=2024-12-20;,citation_cover_date=2024-12-20;,citation_year=2024;,citation_fulltext_html_url=https://nsarchive.gwu.edu/briefing-book/mexico/2024-12-20/fifty-years-silence-mexico-faces-legacy-its-dirty-war;,citation_publisher=George Washington University; National Security Archive;">
@@ -180,7 +148,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
   </ul></li>
-  <li><a href="#hypothesis-testing-regression" id="toc-hypothesis-testing-regression" class="nav-link" data-scroll-target="#hypothesis-testing-regression">Hypothesis Testing (Regression)</a></li>
+  <li><a href="#hypothesis-testing" id="toc-hypothesis-testing" class="nav-link" data-scroll-target="#hypothesis-testing">Hypothesis Testing</a></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
@@ -213,7 +181,7 @@ window.Quarto = {
 </section>
 <section id="methodology" class="level2">
 <h2 class="anchored" data-anchor-id="methodology">Methodology</h2>
-<p>Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts relate to victim sex composition (specifically the share of female records) and geographic patterns, while recognizing that registry totals do not capture every case and exclude masked or unallocated entries.</p>
+<p>Building on nationwide municipal hotspot mapping by Cadena and Garrocho and localized spatial modeling by Silván-Cárdenas et al., our municipal mapping and regression examine how reported DESAPARECIDA counts have changed over time with available data from Instituto Nacional de Estadística y Geografía (INEGI). Specifically, looking at the distribution of disappearances in Mexico from 1995 and 2025 to observe the changes within this 30-year time span.</p>
 </section>
 <section id="exploratory-data-analysis-eda" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</h2>
@@ -221,168 +189,493 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
 <ul>
 <li><strong>Disappearances Registry:</strong> <a href="https://datamx.io/dataset/personas-desaparecidas-y-no-localizadas-en-mexico/resource/e2e8fd8b-dc10-440a-a015-473f3616c83a">RNPDNO dataset on data.mx</a> (<code>desaparecidos.csv</code>).</li>
-<li><strong>Municipal Boundaries:</strong> <a href="https://github.com/PhantomInsights/mexico-geojson">PhantomInsights/mexico-geojson on GitHub</a> ( <code>mexico.json</code>, joined via <code>CVEGEO</code>).</li>
+<li><strong>Municipal Boundaries:</strong> <a href="https://www.inegi.org.mx/app/mapas/default.html?p=3219&amp;ag=00">Mexico Marco Geoestadistico 1995 - INEGI</a> (<code>Municipios_1995.shp</code>)(<code>Entidades_1995.shp</code>).</li>
 </ul>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887 </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 11 × 4
-   column             n_na_blank n_confidencial pct_confidencial
-   &lt;chr&gt;                   &lt;int&gt;          &lt;int&gt;            &lt;dbl&gt;
- 1 ID_VICTIMA                  0              0              0  
- 2 ORIGEN_REPORTE              0              0              0  
- 3 FECHA_NACIMIENTO        28887          49149             36.7
- 4 SEXO                        0          49149             36.7
- 5 FECHA_DESAPARICION       8160          49149             36.7
- 6 FECHA_REGISTRO           6097          49149             36.7
- 7 ESTATUS_VICTIMA             0          49149             36.7
- 8 CVE_ENT                     0              0              0  
- 9 ENTIDAD                     0              0              0  
-10 CVE_MUN                     0              0              0  
-11 MUNICIPIO                   0          49149             36.7</code></pre>
-</div>
-<a class="quarto-notebook-link" id="nblink-1" href="index-preview.html">Source: Article Notebook</a></div>
+<p><a href="https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=794551163061">Mexico Marco Geoestadistico 2025 - INEGI</a> (<code>mg_2025_integrado</code>).</p>
+<p>** Would use 2026, however, 2026 disapperance data is not available.</p>
 <p>Rows: 133887 | Columns: 11 | Unique ID_VICTIMA: 133887</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>                                                ORIGEN_REPORTE n_records  pct
-1    PROCURADURIA GENERAL DE JUSTICIA DEL ESTADO DE TAMAULIPAS     12085 9.03
-2                                  FISCALIA GENERAL DE JALISCO     10323 7.71
-3                                                       PORTAL      8659 6.47
-4  COMISION LOCAL DE BUSQUEDA DE PERSONAS DEL ESTADO DE MEXICO      7286 5.44
-5     PROCURADURIA GENERAL DE JUSTICIA DEL ESTADO DE MICHOACAN      5892 4.40
-6                         FISCALIA GENERAL DE ESTADO DE MEXICO      5796 4.33
-7                               FISCALIA GENERAL DE NUEVO LEON      4988 3.73
-8                    COMISION NACIONAL DE BUSQUEDA DE PERSONAS      4774 3.57
-9                                  FISCALIA GENERAL DE SINALOA      4634 3.46
-10                                  FISCALIA GENERAL DE SONORA      4224 3.15</code></pre>
+<pre><code>data/mg_2025_integrado/conjunto_de_datos/00a.shp
+data/mg_2025_integrado/conjunto_de_datos/00ent.shp
+data/mg_2025_integrado/conjunto_de_datos/00l.shp
+data/mg_2025_integrado/conjunto_de_datos/00lpr.shp
+data/mg_2025_integrado/conjunto_de_datos/00mun.shp</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  ESTATUS_VICTIMA n_records   pct
-1    DESAPARECIDA     79881 59.66
-2    CONFIDENCIAL     49149 36.71
-3   NO LOCALIZADA      4857  3.63</code></pre>
+<pre><code>data/1995/mge1995/Entidades_1995.shp  data/1995/mgm1995/Municipios_1995.shp </code></pre>
 </div>
-</div>
-<p>The 49,149 records marked as <strong>CONFIDENCIAL</strong> and the 4,857 records marked <strong>NO LOCALIZADA</strong> will not be included in the regression model.</p>
+<a class="quarto-notebook-link" id="nblink-1" href="index-preview.html">Source: Article Notebook</a></div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>Effective date range: 1961-05-07 to 2025-09-30 | Non-NA fecha_efectiva: 81463 </code></pre>
+<pre><code>Reading layer `00mun' from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/mg_2025_integrado/conjunto_de_datos/00mun.shp' 
+  using driver `ESRI Shapefile'
+Simple feature collection with 2478 features and 4 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 911292 ymin: 319149.1 xmax: 4083063 ymax: 2349615
+Projected CRS: MEXICO_ITRF_2008_LCC</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     Min.   1st Qu.    Median      Mean   3rd Qu.      Max.      NA's 
--20804.00      0.00      0.00     11.96      0.00  18954.00     60131 </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>           SEXO n_records   pct
-1        HOMBRE     64666 48.30
-2  CONFIDENCIAL     49149 36.71
-3         MUJER     19716 14.73
-4 INDETERMINADO       356  0.27</code></pre>
+<pre><code>Reading layer `00ent' from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/mg_2025_integrado/conjunto_de_datos/00ent.shp' 
+  using driver `ESRI Shapefile'
+Simple feature collection with 32 features and 3 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 911292 ymin: 319149.1 xmax: 4083063 ymax: 2349615
+Projected CRS: MEXICO_ITRF_2008_LCC</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Non-NA f_nac: 55851 | Non-NA edad_aprox: 54872 </code></pre>
+<pre><code>Reading layer `Entidades_1995' from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/1995/mge1995/Entidades_1995.shp' 
+  using driver `ESRI Shapefile'
+Simple feature collection with 32 features and 4 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 907821.8 ymin: 319149.1 xmax: 4083016 ymax: 2349608
+Projected CRS: North_America_Lambert_Conformal_Conic</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Invalid ages (&lt; 0 or &gt; 110): 433 </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
--987.00   21.84   30.06   32.61   40.30 1829.13   79015 </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Clean non-NA ages: 54439 | Excluded invalid ages: 433 </code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-   0.00   21.85   30.02   32.03   40.12  109.91   79448 </code></pre>
+<pre><code>Reading layer `Municipios_1995' from data source 
+  `/Users/melissa/Documents/DSAN5760/dsan6750-GIS-final-project/data/1995/mgm1995/Municipios_1995.shp' 
+  using driver `ESRI Shapefile'
+Simple feature collection with 2428 features and 6 fields
+Geometry type: MULTIPOLYGON
+Dimension:     XY
+Bounding box:  xmin: 907821.8 ymin: 319149.1 xmax: 4083016 ymax: 2349608
+Projected CRS: North_America_Lambert_Conformal_Conic</code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>Total records: 133887 | Mappable (non-CONFIDENCIAL, CVE_MUN != 999): 79340 | Excluded (CONFIDENCIAL / CVE_MUN == 999 / missing): 54547 </code></pre>
+<pre><code>[1] "COUNT"    "CVE_ENT"  "NOM_ENT"  "CVE_MUN"  "NOM_MUN"  "OID"      "geometry"</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Polygons matched with greater than 0 DESAPARECIDA records: 1640 of 2475 </code></pre>
+<pre><code>[1] "CVEGEO"   "CVE_ENT"  "CVE_MUN"  "NOMGEO"   "geometry"</code></pre>
 </div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CVE_ENT"  "COUNT"    "NOM_ENT"  "OID"      "geometry"</code></pre>
 </div>
-<div id="cell-fig-map-2d" class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CVEGEO"   "CVE_ENT"  "NOMGEO"   "geometry"</code></pre>
+</div>
 <div class="cell-output-display">
-<div id="fig-map-2d" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-map-2d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="index_files/figure-html/fig-map-2d-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Municipal counts of DESAPARECIDA records in RNPDNO (log1p scale), joined via 5-digit CVEGEO to boundaries from PhantomInsights/mexico-geojson. Excludes 49,149 CONFIDENCIAL records, 4,857 NO LOCALIZADA records, and unallocated CVE_MUN == 999 entries."><img src="index_files/figure-html/fig-map-2d-1.png" class="img-fluid figure-img" width="672"></a>
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">COUNT</th>
+<th style="text-align: left;">CVE_ENT</th>
+<th style="text-align: left;">NOM_ENT</th>
+<th style="text-align: left;">CVE_MUN</th>
+<th style="text-align: left;">NOM_MUN</th>
+<th style="text-align: right;">OID</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">001</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">002</td>
+<td style="text-align: left;">Asientos</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">Aguascalientes</td>
+<td style="text-align: left;">003</td>
+<td style="text-align: left;">Calvillo</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-map-2d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Municipal counts of DESAPARECIDA records in RNPDNO (log1p scale), joined via 5-digit CVEGEO to boundaries from PhantomInsights/mexico-geojson. Excludes 49,149 CONFIDENCIAL records, 4,857 NO LOCALIZADA records, and unallocated CVE_MUN == 999 entries.
-</figcaption>
-</figure>
+</div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">CVEGEO</th>
+<th style="text-align: left;">CVE_ENT</th>
+<th style="text-align: left;">CVE_MUN</th>
+<th style="text-align: left;">NOMGEO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">01001</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">001</td>
+<td style="text-align: left;">Aguascalientes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">01008</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">008</td>
+<td style="text-align: left;">San José de Gracia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">01011</td>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">011</td>
+<td style="text-align: left;">San Francisco de los Romo</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-</div>
-</section>
-</section>
-<section id="hypothesis-testing-regression" class="level2">
-<h2 class="anchored" data-anchor-id="hypothesis-testing-regression">Hypothesis Testing (Regression)</h2>
-<div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = y_val ~ scaled_x, data = mun_reg_sf)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--1.7910 -1.0979 -0.2727  0.8659  5.1730 
-
-Coefficients:
-            Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  2.45837    0.03592  68.439   &lt;2e-16 ***
-scaled_x    -0.02811    0.03593  -0.782    0.434    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 1.455 on 1638 degrees of freedom
-Multiple R-squared:  0.0003734, Adjusted R-squared:  -0.0002369 
-F-statistic: 0.6119 on 1 and 1638 DF,  p-value: 0.4342</code></pre>
+<pre><code>Municipalities in 1995: 2428 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Municipalities in 2025: 2478 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>States in 1995: 32 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>States in 2025: 32 </code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/plot-regression-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/plot-regression-1.png" class="img-fluid figure-img" width="672"></a></p>
+<p><a href="index_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-map-3d" class="cell">
+<p>Taking a closer look at the data we can observe an increase in municipalities within Mexico, gaining 30 additional municipalities.</p>
+<p>Municipalities in 1995: 2428 Municipalities in 2025: 2478 States in 1995: 32 States in 2025: 32</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- MUNICIPIOS 1995 ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "COUNT"    "CVE_ENT"  "NOM_ENT"  "CVE_MUN"  "NOM_MUN"  "OID"      "geometry"</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  COUNT CVE_ENT        NOM_ENT CVE_MUN        NOM_MUN OID
+1     1      01 Aguascalientes     001 Aguascalientes   1
+2     1      01 Aguascalientes     002       Asientos   2</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- MUNICIPIOS 2025 ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CVEGEO"   "CVE_ENT"  "CVE_MUN"  "NOMGEO"   "geometry"</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  CVEGEO CVE_ENT CVE_MUN             NOMGEO
+1  01001      01     001     Aguascalientes
+2  01008      01     008 San José de Gracia</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+--- RNPDNO ---</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "id_victima"         "origen_reporte"     "fecha_nacimiento"  
+ [4] "sexo"               "fecha_desaparicion" "fecha_registro"    
+ [7] "estatus_victima"    "cve_ent"            "entidad"           
+[10] "cve_mun"            "municipio"         </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 11
+  id_victima            origen_reporte fecha_nacimiento sexo  fecha_desaparicion
+  &lt;chr&gt;                 &lt;chr&gt;          &lt;chr&gt;            &lt;chr&gt; &lt;chr&gt;             
+1 D49C001E-41E4-45B7-B… FISCALIA GENE… CONFIDENCIAL     CONF… CONFIDENCIAL      
+2 2D2B5CD4-7AF7-48C3-8… COMISION LOCA… 1971-06-13       HOMB… 2025-09-28 04:40:…
+# ℹ 6 more variables: fecha_registro &lt;chr&gt;, estatus_victima &lt;chr&gt;,
+#   cve_ent &lt;chr&gt;, entidad &lt;chr&gt;, cve_mun &lt;chr&gt;, municipio &lt;chr&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 63 × 2
+     ano     n
+   &lt;dbl&gt; &lt;int&gt;
+ 1    NA 57309
+ 2  2024  8044
+ 3  2025  6862
+ 4  2023  5378
+ 5  2017  4754
+ 6  2019  4594
+ 7  2020  4555
+ 8  2011  4362
+ 9  2022  4160
+10  2016  4003
+11  2018  3830
+12  2013  3795
+13  2014  3759
+14  2021  3748
+15  2010  3508
+16  2012  3447
+17  2015  3169
+18  2009  1392
+19  2008   855
+20  2007   686
+21  1974   264
+22  2006   175
+23  1977   111
+24  1976   102
+25  2005    98
+26  2004    73
+27  1975    70
+28  2002    70
+29  1978    58
+30  2003    58
+31  2000    53
+32  2001    51
+33  1998    37
+34  1973    36
+35  1972    34
+36  1999    32
+37  1981    30
+38  1996    29
+39  1995    27
+40  1997    22
+41  1993    20
+42  1994    20
+43  1992    19
+44  1971    18
+45  1991    17
+46  1982    16
+47  1989    16
+48  1979    14
+49  1980    14
+50  1983    14
+51  1987    14
+52  1988    12
+53  1990    12
+54  1985    10
+55  1984     9
+56  1986     7
+57  1967     3
+58  1968     3
+59  1970     3
+60  1961     2
+61  1969     2
+62  1962     1
+63  1964     1</code></pre>
+</div>
 <div class="cell-output-display">
-<div id="fig-map-3d" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-map-3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="map_3d_rnpdno.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: 3D municipal elevation of DESAPARECIDA records in RNPDNO (log1p scale). Excludes CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN == 999 entries."><img src="map_3d_rnpdno.png" class="img-fluid figure-img" style="width:90.0%"></a>
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6862</td>
+</tr>
+</tbody>
+</table>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-map-3d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: 3D municipal elevation of DESAPARECIDA records in RNPDNO (log1p scale). Excludes CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN == 999 entries.
-</figcaption>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">total_registros</th>
+<th style="text-align: right;">municipios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6805</td>
+<td style="text-align: right;">869</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">ano</th>
+<th style="text-align: right;">registros</th>
+<th style="text-align: right;">estados</th>
+<th style="text-align: right;">municipios</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1995</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">6862</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">877</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>After cleaning and grouping the dataset into two different datasets, 1995 and 2025, we notice there are vast differences. For 1995, only 27 disappearances were recorded distributed across 17 states and 22 municipalities. While in 2025, there are 6,862 records across 33 states and 877 municipalities. A substantial difference that does not necessarily mean a higher frequency of disappearances between the years but could be due to an increase of reportings and available data.</p>
+</section>
+</section>
+<section id="hypothesis-testing" class="level2">
+<h2 class="anchored" data-anchor-id="hypothesis-testing">Hypothesis Testing</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 315</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/create%20maps-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/create%20maps-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/other%20map-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/other%20map-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="performing-a-spatial-clustering-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="performing-a-spatial-clustering-analysis">Performing a Spatial CLustering Analysis</h4>
+<div class="cell">
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 16%">
+<col style="width: 19%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">total_municipalities</th>
+<th style="text-align: right;">with_records</th>
+<th style="text-align: right;">without_records</th>
+<th style="text-align: left;">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2478</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">1609</td>
+<td style="text-align: left;">MULTIPOLYGON (((1158689 767…</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Neighbour list object:
+Number of regions: 2478 
+Number of nonzero links: 14506 
+Percentage nonzero weights: 0.2362354 
+Average number of links: 5.853914 
+Link number distribution:
+
+  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  19  20  22 
+  9  64 205 399 515 468 326 235 143  50  26  17   5   4   3   3   1   1   1   3 
+9 least connected regions:
+20 177 251 997 1271 1349 1463 1893 1930 with 1 link
+3 most connected regions:
+1048 1082 1170 with 22 links</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Monte-Carlo simulation of Moran I
+
+data:  mapa_2025$total_desapariciones 
+weights: pesos  
+number of simulations + 1: 1000 
+
+statistic = 0.18378, observed rank = 1000, p-value = 0.001
+alternative hypothesis: greater</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Observed Moran's I: 0.1837808 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Expected Moran's I: </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P-value: 0.001 </code></pre>
+</div>
+</div>
+</section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>The regression tests whether a municipality with a higher share of female disappearance records (pct_mujer) also tends to have more total DESAPARECIDA cases (log1p(n_desaparecida)), and the answer is no (<span class="math inline">\(\hat{\beta} = -0.028\)</span>, <span class="math inline">\(p = 0.434\)</span>, <span class="math inline">\(R^2 &lt; 0.01\)</span>). On the scatter plot, the red trend line is nearly flat, showing no clear link between female share and overall case counts. Municipalities with only a few total cases line up in vertical columns and curved bands because a tiny number of cases can only make a few possible percentages, while the highest-count places sit well above the line.</p>
+<p>A preliminary comparison of the spatial distribution of recorded disappearances in Mexico in 1995 and 2025 suggests differences in their geographic concentration. The 1995 map displays a relatively sparse distribution, with several distinct concentrations along the northern border. In contrast, the 2025 map presents a more geographically dispersed pattern, with visible concentrations along the western coast, central Mexico, and southern regions of the country.</p>
+<p>These patterns may indicate changes in the geographic distribution of recorded disappearances over time. However, the differences should be interpreted cautiously, as variations in registry coverage, reporting practices, population distribution, and municipal boundaries may influence the observed patterns. Further analysis is necessary to determine whether these spatial differences reflect changes in disappearance patterns or improvements in their documentation.</p>
+<p>To further investigate the geographic distribution of disappearances, a Global Moran’s I analysis was conducted using the 2025 data. Municipal disappearance records were aggregated using geographic identifiers and joined to INEGI’s 2025 municipal boundaries. Queen contiguity spatial weights were then constructed to examine spatial relationships between neighboring municipalities. The analysis produced a positive Moran’s I statistic of 0.1838, with a permutation-based p-value of 0.001, indicating statistically significant positive spatial autocorrelation.</p>
+<p>This finding suggests that municipalities with similar levels of recorded disappearances tend to be geographically clustered rather than randomly distributed across the country. In particular, municipalities with relatively high recorded counts tend to be located near other municipalities with similarly high counts, while municipalities with lower counts tend to be surrounded by municipalities with lower counts.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Overall, female share alone does not explain why some municipalities record more disappearances than others, especially given missing/masked records (CONFIDENCIAL, NO LOCALIZADA, and CVE_MUN = 999) and neighboring-area effects that a simple chart does not capture.</p>
+<p>Overall, the preliminary mapping and spatial autocorrelation results provide evidence of geographic clustering in the distribution of recorded disappearances in Mexico in 2025. While the Global Moran’s I confirms the presence of a statistically significant spatial pattern at the national level, further local spatial analysis is necessary to identify the specific municipalities and regions contributing to these concentrations. Particular attention may be given to Guerrero as a potential case study for examining regional patterns of disappearances.</p>
+<p>It is important to note that this analysis examines recorded disappearance counts rather than population-adjusted rates.</p>
 
 </section>
 
